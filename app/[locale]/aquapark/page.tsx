@@ -42,7 +42,6 @@ export default async function AquaparkPage() {
         description={t("description")}
         slideDetails={slideDetails}
         images={aquaparkGallery}
-        backgroundImage="/images/backgrounds/stone-texture.webp"
       />
 
     </main>

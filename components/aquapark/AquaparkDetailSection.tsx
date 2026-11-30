@@ -7,7 +7,6 @@ type AquaparkDetailSectionProps = {
   description: string;
   slideDetails: string[];
   images: GalleryImage[];
-  backgroundImage?: string;
 };
 
 export default function AquaparkDetailSection({
@@ -15,15 +14,9 @@ export default function AquaparkDetailSection({
   description,
   slideDetails,
   images,
-  backgroundImage = "/images/backgrounds/stone-texture.webp",
 }: AquaparkDetailSectionProps) {
   return (
-    <section
-      className="w-full bg-[#b6a095] bg-cover bg-center px-5 py-16 text-white md:px-8 md:py-20"
-      style={{
-        backgroundImage: `url("${backgroundImage}")`,
-      }}
-    >
+    <section className="w-full bg-[#b6a095] px-5 py-16 text-white md:px-8 md:py-20">
       <div className="mx-auto grid max-w-[1800px] grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] lg:gap-5">
 
         {/* LEFT: TITLE, DESCRIPTION AND SLIDE DETAILS */}

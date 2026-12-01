@@ -3,6 +3,12 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getImageProps, type StaticImageData } from "next/image";
+import { useLocale } from "next-intl";
+
+import {
+  isCampaignPopupDismissed,
+  subscribeToCampaignPopupState,
+} from "@/lib/campaignPopup";
 
 const subscribeToHydration = () => () => {};
 const getClientHydrationState = () => true;
@@ -19,11 +25,19 @@ type MainBannerProps = {
 };
 
 export default function MainBanner({ slides = [] }: MainBannerProps) {
+  const locale = useLocale();
   const isHydrated = useSyncExternalStore(
     subscribeToHydration,
     getClientHydrationState,
     getServerHydrationState,
   );
+  const isPopupDismissed = useSyncExternalStore(
+    subscribeToCampaignPopupState,
+    isCampaignPopupDismissed,
+    getServerHydrationState,
+  );
+  const shouldPrioritizeFirstSlide =
+    locale !== "tr" || isPopupDismissed;
   const [activeIndex, setActiveIndex] = useState(0);
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const [loadedIndexes, setLoadedIndexes] = useState<number[]>([0]);
@@ -66,7 +80,11 @@ export default function MainBanner({ slides = [] }: MainBannerProps) {
 
         const isFirstSlide = index === 0;
         const imageLoading = isFirstSlide ? "eager" : "lazy";
-        const fetchPriority = isFirstSlide ? "high" : "auto";
+        const fetchPriority = isFirstSlide
+          ? shouldPrioritizeFirstSlide
+            ? "high"
+            : "low"
+          : "auto";
         const commonImageProps = {
           alt: slide.alt,
           fill: true,

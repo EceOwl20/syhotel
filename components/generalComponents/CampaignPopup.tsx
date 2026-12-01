@@ -1,11 +1,15 @@
 
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { getImageProps } from "next/image";
 
-const POPUP_STORAGE_KEY = "sy-hotels-campaign-popup-v1";
-const subscribeToPopupState = () => () => {};
+import {
+  dismissCampaignPopup,
+  isCampaignPopupDismissed,
+  subscribeToCampaignPopupState,
+} from "@/lib/campaignPopup";
+
 const getServerPopupState = () => false;
 
 const desktopImage = getImageProps({
@@ -31,21 +35,16 @@ const mobileImage = getImageProps({
 }).props;
 
 function getClientPopupState() {
-  try {
-    return !sessionStorage.getItem(POPUP_STORAGE_KEY);
-  } catch {
-    return true;
-  }
+  return !isCampaignPopupDismissed();
 }
 
 export default function CampaignPopup() {
   const shouldShowPopup = useSyncExternalStore(
-    subscribeToPopupState,
+    subscribeToCampaignPopupState,
     getClientPopupState,
     getServerPopupState,
   );
-  const [isDismissed, setIsDismissed] = useState(false);
-  const isOpen = shouldShowPopup && !isDismissed;
+  const isOpen = shouldShowPopup;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Modal interactions
@@ -83,13 +82,7 @@ export default function CampaignPopup() {
   }, [isOpen]);
 
   function closePopup() {
-    try {
-      sessionStorage.setItem(POPUP_STORAGE_KEY, "true");
-    } catch {
-      // Storage may be disabled
-    }
-
-    setIsDismissed(true);
+    dismissCampaignPopup();
   }
 
   return (

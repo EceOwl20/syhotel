@@ -5,13 +5,16 @@ import { useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { usePathname, useRouter, Link } from "@/i18n/navigation";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 
 import HomeIcon from "./icons/HomeIcon";
 import PhoneIcon from "./icons/PhoneIcon";
-import MenuOverlay from "./MenuOverlay";
 import ReservationLink from "./ReservationLink";
 import logo from "@/public/logo/sy-logo.svg";
+
+const loadMenuOverlay = () => import("./MenuOverlay");
+const MenuOverlay = dynamic(loadMenuOverlay, { ssr: false });
 
 const languages = ["tr", "en", "de", "ru"] as const;
 
@@ -27,6 +30,8 @@ export default function Header() {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuReady, setIsMenuReady] = useState(false);
+  const [shouldOpenMenu, setShouldOpenMenu] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -56,10 +61,39 @@ export default function Header() {
     };
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    if (!isMenuReady || !shouldOpenMenu) return;
+
+    const animationFrame = window.requestAnimationFrame(() => {
+      setIsMenuOpen(true);
+    });
+
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [isMenuReady, shouldOpenMenu]);
+
+  const prepareMenu = () => {
+    void loadMenuOverlay().then(() => setIsMenuReady(true));
+  };
+
+  const closeMenu = () => {
+    setShouldOpenMenu(false);
+    setIsMenuOpen(false);
+  };
+
+  const toggleMenu = () => {
+    if (isMenuOpen || shouldOpenMenu) {
+      closeMenu();
+      return;
+    }
+
+    setShouldOpenMenu(true);
+    prepareMenu();
+  };
+
   const handleLanguageChange = (language: Language) => {
     if (language === locale || isPending) return;
 
-    setIsMenuOpen(false);
+    closeMenu();
 
     startTransition(() => {
       const options = { locale: language };
@@ -124,7 +158,10 @@ export default function Header() {
               }
               aria-expanded={isMenuOpen}
               aria-controls="main-navigation-panel"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
+              onPointerEnter={prepareMenu}
+              onPointerDown={prepareMenu}
+              onFocus={prepareMenu}
+              onClick={toggleMenu}
               className="relative flex h-6 w-6 shrink-0 items-center justify-center"
             >
               <span
@@ -248,10 +285,12 @@ export default function Header() {
         </div>
       </header>
 
-      <MenuOverlay
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-      />
+      {isMenuReady && (
+        <MenuOverlay
+          isOpen={isMenuOpen}
+          onClose={closeMenu}
+        />
+      )}
     </>
   );
 }

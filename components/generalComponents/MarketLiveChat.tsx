@@ -6,8 +6,7 @@ import {
   isTurkeyTurkishMarket,
 } from "@/lib/visitorMarket";
 
-import JivoChat from "./JivoChat";
-import LiveChat from "./LiveChat";
+import DeferredMarketLiveChat from "./DeferredMarketLiveChat";
 
 export default async function MarketLiveChat() {
   const [requestHeaders, locale] = await Promise.all([
@@ -19,9 +18,13 @@ export default async function MarketLiveChat() {
   if (isTurkeyTurkishMarket(country, locale)) {
     const widgetId = process.env.JIVO_WIDGET_ID;
 
-    return widgetId ? <JivoChat widgetId={widgetId} /> : <LiveChat />;
+    return widgetId ? (
+      <DeferredMarketLiveChat provider="jivo" widgetId={widgetId} />
+    ) : (
+      <DeferredMarketLiveChat provider="connexease" />
+    );
   }
 
-  return <LiveChat />;
+  return <DeferredMarketLiveChat provider="connexease" />;
 }
 

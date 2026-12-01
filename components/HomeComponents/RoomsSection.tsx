@@ -1,6 +1,7 @@
 
 import RoomCard, { type Room } from "./RoomCard";
-import Reveal from "./Reveal";
+import RevealGroup from "./RevealGroup";
+import RevealItem from "./RevealItem";
 
 type RoomsSectionProps = {
   rooms: Room[];
@@ -38,20 +39,20 @@ export default function RoomsSection({
         </div>
 
         {/* Dynamic room grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-10">
+        <RevealGroup className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-10">
           {roomColumns.map((column, columnIndex) => (
             <div
               key={columnIndex}
               className="flex min-w-0 flex-col gap-6 lg:gap-10"
             >
               {column.map((room) => (
-                <Reveal key={room.id} delay={0}>
+                <RevealItem key={room.id}>
                   <RoomCard room={room} discoverText={discoverText} />
-                </Reveal>
+                </RevealItem>
               ))}
             </div>
           ))}
-        </div>
+        </RevealGroup>
 
       </div>
     </section>

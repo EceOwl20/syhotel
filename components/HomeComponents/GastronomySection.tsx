@@ -2,7 +2,8 @@ import GastronomyCard, {
   type GastronomyItem,
 } from "./GastronomyCard";
 
-import Reveal from "./Reveal";
+import RevealGroup from "./RevealGroup";
+import RevealItem from "./RevealItem";
 
 type GastronomySectionProps = {
   items: GastronomyItem[];
@@ -32,7 +33,7 @@ export default function GastronomySection({
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:gap-x-6 lg:grid-cols-4 lg:gap-8">
+        <RevealGroup className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:gap-x-6 lg:grid-cols-4 lg:gap-8">
           {items.map((item, index) => (
             <div
               key={item.id}
@@ -45,12 +46,12 @@ export default function GastronomySection({
                 }
               `}
             >
-              <Reveal delay={index % 2 === 0 ? 0 : 200}>
+              <RevealItem delay={index % 2 === 0 ? 0 : 200}>
                 <GastronomyCard item={item} />
-              </Reveal>
+              </RevealItem>
             </div>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   );

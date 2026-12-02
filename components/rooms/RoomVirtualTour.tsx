@@ -14,7 +14,7 @@ export default function RoomVirtualTour({
   openTourText,
 }: RoomVirtualTourProps) {
   return (
-    <section className="w-full bg-[#f7f7f5] px-5 py-12 md:px-8 md:py-20">
+    <section className="w-full bg-[#f7f7f5] px-5 py-12 md:px-8 md:pt-20">
       <div className="mx-auto max-w-[1500px]">
 
         {/* Section header */}

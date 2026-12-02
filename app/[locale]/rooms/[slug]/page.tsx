@@ -16,6 +16,7 @@ import { buildWebPageGraph } from "@/lib/structureData/webPage";
 
 import RoomVirtualTour from "@/components/rooms/RoomVirtualTour";
 import { roomVirtualTours } from "@/data/roomVirtualTours";
+import OTAChannels from "@/components/generalComponents/OTAChannels";
 
 type PageProps = {
   params: Promise<{
@@ -113,6 +114,7 @@ export default async function RoomDetailPage({
         />
       )}
       
+      <OTAChannels locale={locale} />
     </>
   );
 }

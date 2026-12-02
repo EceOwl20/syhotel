@@ -7,6 +7,7 @@ import OffersContact from "@/components/offers/OffersContact";
 import OffersBenefits from "@/components/offers/OffersBenefits";
 import OffersMomentsCarousel from "@/components/offers/OffersMomentsCarousel";
 import OffersFlights2 from "@/components/offers/OffersFlights2";
+import OTAChannels from "@/components/generalComponents/OTAChannels";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -154,6 +155,8 @@ const showcaseOffers = [
         callLabel={t("callLabel")}
         emailLabel={t("emailLabel")}
       />
+
+        <OTAChannels locale={locale} />
 
     </main>
   );

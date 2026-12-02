@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 
 import HalfImageBanner from "@/components/generalComponents/HalfImageBanner";
 import ContactSection from "@/components/contact/ContactSection";
 import StaticPageJsonLd from "@/components/seo/StaticPageJsonLd";
 import { createTranslatedMetadata } from "@/lib/metadata";
+import OTAChannels from "@/components/generalComponents/OTAChannels";
 
 export const generateMetadata = createTranslatedMetadata(
   "contact",
@@ -12,6 +13,7 @@ export const generateMetadata = createTranslatedMetadata(
 
 export default async function ContactPage() {
   const t = await getTranslations("Contact");
+  const locale = await getLocale();
 
   return (
     <main className="min-h-screen bg-[#f7f7f5]">
@@ -36,6 +38,8 @@ export default async function ContactPage() {
          hotelPhoneLabel={t("hotelPhone")}
         mapTitle={t("mapTitle")}
       />
+
+        <OTAChannels locale={locale} />
 
     </main>
   );

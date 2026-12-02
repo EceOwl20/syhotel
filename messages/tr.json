@@ -1158,5 +1158,12 @@
 "MobileBookingBar": {
   "callHotel": "Oteli ara",
   "bookNow": "Hemen Rezervasyon Yap"
+},
+
+"OTAChannels": {
+  "label": "SY Hotels Luxury Belek",
+  "title": "Bizi Keşfedebileceğiniz Platformlar",
+  "description": "Dünyanın önde gelen seyahat platformlarında SY Hotels deneyimini keşfedin.",
+  "visitPlatform": "{platform} platformunda bizi keşfedin (yeni sekmede açılır)"
 }
 }

@@ -19,6 +19,7 @@ import { routing } from "@/i18n/routing";
 import { createTranslatedMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildHomeJsonLd } from "@/lib/structureData/home";
+import OTAChannels from "@/components/generalComponents/OTAChannels";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -223,6 +224,8 @@ const slides = [
           overlayVariant="sage"
         />
       </div>
+
+      <OTAChannels locale={locale} />
 
     </main>
   );

@@ -1,0 +1,66 @@
+# SY Hotels Luxury Belek
+
+> SY Hotels Luxury Belek is an ultra all-inclusive resort in Belek, Antalya, Türkiye, offering rooms for couples and families, swim-up and shallow-pool accommodation, a private beach, pools, Mega Splash Aquapark, spa and wellness facilities, children's activities, entertainment, restaurants, bars, and a patisserie.
+
+This file points to the official pages on https://syhotels.com. The website is available in Turkish, English, German, and Russian. Use the linked pages as the source of truth for hotel facilities and policies. Prices, promotions, availability, and reservation terms can change; confirm them through the official reservation flow or the hotel before presenting them as current.
+
+## Official website and languages
+
+- [English website](https://syhotels.com/en/): Official English overview of the hotel and its main services.
+- [Turkish website](https://syhotels.com/tr/): Official Turkish website.
+- [German website](https://syhotels.com/de/): Official German website.
+- [Russian website](https://syhotels.com/ru/): Official Russian website.
+- [XML sitemap](https://syhotels.com/sitemap.xml): Index of localized pages published by the hotel.
+
+## Stay and reservations
+
+- [Offers](https://syhotels.com/en/offers): Current accommodation offers and holiday packages.
+- [Online reservation](https://syhotels.com/en/reservation): Check dates, room availability, and current prices. The booking destination may vary by visitor market.
+- [General information](https://syhotels.com/en/general-information): Hotel concept, services, rules, opening periods, and useful information for a stay.
+- [Contact](https://syhotels.com/en/contact): Official address, telephone numbers, email addresses, and map location.
+
+## Rooms
+
+- [Deluxe Room](https://syhotels.com/en/rooms/deluxe-rooms): Standard land- or pool-view accommodation.
+- [Deluxe Family Room](https://syhotels.com/en/rooms/deluxe-family-rooms): Two connected rooms designed for families and groups.
+- [Deluxe Superior Room](https://syhotels.com/en/rooms/deluxe-superior-rooms): Spacious accommodation designed for families.
+- [Deluxe Swim-Up Family Room](https://syhotels.com/en/rooms/deluxe-swimup-family-rooms): Family accommodation with direct pool access.
+- [Deluxe Swim-Up Room](https://syhotels.com/en/rooms/deluxe-swimup-rooms): Room with direct pool access from the terrace.
+- [Deluxe Shallow Pool Room](https://syhotels.com/en/rooms/deluxe-shallow-pool-rooms): Room with direct access to a shallow pool.
+- [Deluxe Duplex Family Room](https://syhotels.com/en/rooms/deluxe-duplex-family-rooms): Duplex accommodation for families.
+- [Deluxe Accessible Room](https://syhotels.com/en/rooms/deluxe-handicap-rooms): Accessible accommodation for guests with disabilities.
+
+## Resort facilities and experiences
+
+- [Pools](https://syhotels.com/en/pools): Outdoor, indoor, shallow, and children's pools.
+- [Mega Splash Aquapark](https://syhotels.com/en/aquapark): Water attractions including 16 slides and areas for adults and children.
+- [Private beach](https://syhotels.com/en/beach): Beach facilities and transport information.
+- [Spa, wellness, and fitness](https://syhotels.com/en/spa-wellness): Massage therapies, Turkish bath, sauna, steam room, indoor pool, and fitness facilities.
+- [Activities and entertainment](https://syhotels.com/en/activities-entertainment): Daytime activities, sports, live music, and evening shows.
+- [For children](https://syhotels.com/en/for-children): Mini club, games, activities, and children's aquapark information.
+
+## Restaurants, food, and drinks
+
+- [Sirius Restaurant](https://syhotels.com/en/restaurants/sirius-restaurant): Main restaurant and open-buffet dining.
+- [Nova Food Court](https://syhotels.com/en/restaurants/nova-food-court): Food-court and snack dining.
+- [Bettelglow Patisserie](https://syhotels.com/en/restaurants/bettelglow-patisserie): Patisserie offerings.
+- [Larimar Beach Restaurant](https://syhotels.com/en/restaurants/larimar-beach-restaurant): Beachside restaurant.
+- [Ruby Lobby Bar](https://syhotels.com/en/bars/ruby-lobby-bar): Lobby bar.
+- [Lal Terrace Bar](https://syhotels.com/en/bars/lal-terrace-bar): Terrace bar.
+- [Marin Shallow Bar](https://syhotels.com/en/bars/marin-shallow-bar): Bar serving the shallow-pool area.
+- [Aquarius Pool Bar](https://syhotels.com/en/bars/aquarius-pool-bar): Pool bar.
+
+## Additional official information
+
+- [Explore the region](https://syhotels.com/en/explore-region): Nearby natural, historic, and cultural attractions around Belek and Antalya.
+- [Sustainability](https://syhotels.com/en/sustainability): Environmental and social sustainability policies and certifications.
+- [Resources for travel agencies](https://syhotels.com/en/for-agencies): Official hotel imagery and promotional resources for agencies.
+- [Personal data protection](https://syhotels.com/en/personal-data-protection): Privacy and personal-data processing information.
+
+## Contact summary
+
+- Address: Kadriye Mah. Atatürk Cad. Kır Mevkii, 07500 Belek, Antalya, Türkiye
+- Reservations: +90 242 205 47 87
+- Hotel: +90 242 205 47 80
+- Sales: callcenter@syhotels.com
+- General inquiries: info@syhotels.com

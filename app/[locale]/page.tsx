@@ -2,6 +2,7 @@
 import { getTranslations } from "next-intl/server";
 import { rooms as roomConfigs } from "@/data/roomsCard";
 import MainBanner from "@/components/HomeComponents/MainBanner";
+import ReservationWidget from "@/components/HomeComponents/ReservationWidget";
 import ParticleLogo from "@/components/generalComponents/ParticleLogo";
 import TextBanner from "@/components/generalComponents/TextBanner";
 import RoomsSection from "@/components/HomeComponents/RoomsSection";
@@ -120,7 +121,10 @@ const slides = [
     <JsonLd data={homeJsonLd} />
 
       {/* Main Banner */}
-      <MainBanner slides={slides} />
+      <div className="w-full">
+        <MainBanner slides={slides} />
+        {locale !== "tr" && <ReservationWidget locale={locale} />}
+      </div>
 
       <OTAChannels locale={locale} />
 

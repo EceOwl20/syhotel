@@ -1155,6 +1155,22 @@
   "alacarte": "Alakart"
 },
 
+"ReservationWidget": {
+  "ariaLabel": "Hızlı rezervasyon",
+  "checkIn": "Giriş",
+  "checkOut": "Çıkış",
+  "adults": "Yetişkin",
+  "children": "Çocuk",
+  "decreaseAdults": "Yetişkin sayısını azalt",
+  "increaseAdults": "Yetişkin sayısını artır",
+  "decreaseChildren": "Çocuk sayısını azalt",
+  "increaseChildren": "Çocuk sayısını artır",
+  "childAges": "Çocukların yaşları",
+  "childAge": "{number}. çocuk",
+  "age": "{age} yaş",
+  "bookNow": "Rezervasyon Yap"
+},
+
 "MobileBookingBar": {
   "callHotel": "Oteli ara",
   "bookNow": "Hemen Rezervasyon Yap"

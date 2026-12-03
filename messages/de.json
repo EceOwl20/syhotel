@@ -1166,6 +1166,22 @@
   "alacarte": "À-la-carte-Restaurants"
 },
 
+"ReservationWidget": {
+  "ariaLabel": "Schnellreservierung",
+  "checkIn": "Anreise",
+  "checkOut": "Abreise",
+  "adults": "Erwachsene",
+  "children": "Kinder",
+  "decreaseAdults": "Anzahl der Erwachsenen verringern",
+  "increaseAdults": "Anzahl der Erwachsenen erhöhen",
+  "decreaseChildren": "Anzahl der Kinder verringern",
+  "increaseChildren": "Anzahl der Kinder erhöhen",
+  "childAges": "Alter der Kinder",
+  "childAge": "Kind {number}",
+  "age": "{age} Jahre",
+  "bookNow": "Jetzt buchen"
+},
+
 "MobileBookingBar": {
   "callHotel": "Hotel anrufen",
   "bookNow": "Jetzt buchen"

@@ -1166,6 +1166,22 @@
   "alacarte": "Рестораны à la carte"
 },
 
+"ReservationWidget": {
+  "ariaLabel": "Быстрое бронирование",
+  "checkIn": "Заезд",
+  "checkOut": "Выезд",
+  "adults": "Взрослые",
+  "children": "Дети",
+  "decreaseAdults": "Уменьшить число взрослых",
+  "increaseAdults": "Увеличить число взрослых",
+  "decreaseChildren": "Уменьшить число детей",
+  "increaseChildren": "Увеличить число детей",
+  "childAges": "Возраст детей",
+  "childAge": "Ребёнок {number}",
+  "age": "{age} лет",
+  "bookNow": "Забронировать"
+},
+
 "MobileBookingBar": {
   "callHotel": "Позвонить в отель",
   "bookNow": "Забронировать"

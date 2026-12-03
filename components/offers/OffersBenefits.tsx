@@ -123,10 +123,31 @@ export default async function OffersBenefits({ locale }: Props) {
                   "
                 >
                   {/* PROVIDER */}
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-[12px] font-medium text-[#745444] md:text-[14px]">
-                      {rating.name}
-                    </span>
+                  <div className="flex h-10 min-h-0 flex-none items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      {rating.logo && (
+                        <div
+                          className="relative max-h-20 max-w-[120px] shrink-0"
+                          style={{
+                            width: rating.logoWidth ?? 68,
+                            height: rating.logoHeight ?? 68,
+                          }}
+                        >
+                          <Image
+                            src={rating.logo}
+                            alt=""
+                            fill
+                            sizes={`${rating.logoWidth ?? 68}px`}
+                            className="object-contain"
+                            unoptimized
+                          />
+                        </div>
+                      )}
+
+                      {/* <span className="min-w-0 text-[12px] font-medium text-[#745444] md:text-[14px]">
+                        {rating.name}
+                      </span> */}
+                    </div>
 
                     <FiArrowUpRight
                       size={16}

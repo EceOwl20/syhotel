@@ -122,6 +122,8 @@ const slides = [
       {/* Main Banner */}
       <MainBanner slides={slides} />
 
+      <OTAChannels locale={locale} />
+
       {/* Particle Logo */}
       <ParticleLogo
         src="/logo/logo_favicon1.webp"
@@ -225,7 +227,7 @@ const slides = [
         />
       </div>
 
-      <OTAChannels locale={locale} />
+      
 
     </main>
   );

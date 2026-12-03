@@ -106,6 +106,8 @@ const showcaseOffers = [
 
       <OffersBenefits locale={locale} />
 
+       <OTAChannels locale={locale} />
+
       <OffersMomentsCarousel
   slides={momentSlides}
   eyebrow="SY Hotels Luxury Belek"
@@ -156,7 +158,7 @@ const showcaseOffers = [
         emailLabel={t("emailLabel")}
       />
 
-        <OTAChannels locale={locale} />
+       
 
     </main>
   );

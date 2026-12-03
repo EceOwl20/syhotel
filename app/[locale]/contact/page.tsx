@@ -22,6 +22,7 @@ export default async function ContactPage() {
         pathname="/contact"
         pageType="ContactPage"
       />
+      
 
       <HalfImageBanner
         image="/images/general/genel-gorunum-1.webp"
@@ -29,6 +30,8 @@ export default async function ContactPage() {
         logo="/logo/logo_favicon-beyaz.webp"
         overlayOpacity={0.5}
       />
+
+      <OTAChannels locale={locale} />
 
       <ContactSection
         title={t("title")}
@@ -39,7 +42,7 @@ export default async function ContactPage() {
         mapTitle={t("mapTitle")}
       />
 
-        <OTAChannels locale={locale} />
+        
 
     </main>
   );

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { FiArrowUpRight } from "react-icons/fi";
 
 import {
   otaChannels,
@@ -27,14 +26,11 @@ export default async function OTAChannels({
 
   if (channels.length === 0) return null;
 
-  const cardClassName = `
-    group relative flex min-h-[100px]
-    items-center justify-center
-    border border-[#e7dfd6]
-    bg-white/70 px-5
-    transition-colors duration-300
-    sm:min-h-[115px]
-    lg:min-h-[135px]
+  const logoContainerClassName = `
+    group flex min-h-[110px]
+    items-center justify-center px-3
+    sm:min-h-[135px] sm:px-5
+    lg:min-h-[155px]
   `;
 
   return (
@@ -44,7 +40,7 @@ export default async function OTAChannels({
         w-full bg-[#f8f6f3]
         px-5 py-14
         md:px-8 md:py-20
-        lg:py-24
+        lg:pt-24
         ${className}
       `}
     >
@@ -94,29 +90,29 @@ export default async function OTAChannels({
         {/* OTA CHANNELS */}
         <ul
           className="
-            grid grid-cols-2 gap-3
-            sm:grid-cols-3 sm:gap-4
+            grid grid-cols-2 gap-x-5 gap-y-8
+            sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10
             lg:grid-cols-5
           "
         >
           {channels.map((channel) => {
-          const logo = (
-  <div
-    className="relative w-full shrink-0"
-    style={{
-      maxWidth: channel.logoWidth ?? 160,
-      height: channel.logoHeight ?? 50,
-    }}
-  >
-    <Image
-      src={channel.logo}
-      alt={channel.name}
-      fill
-      sizes={`${channel.logoWidth ?? 160}px`}
-      className="object-contain"
-    />
-  </div>
-);
+            const logo = (
+              <div
+                className="relative w-full shrink-0"
+                style={{
+                  maxWidth: channel.logoWidth ?? 200,
+                  height: channel.logoHeight ?? 80,
+                }}
+              >
+                <Image
+                  src={channel.logo}
+                  alt={channel.name}
+                  fill
+                  sizes={`${channel.logoWidth ?? 200}px`}
+                  className="object-contain drop-shadow-[0_8px_16px_rgba(70,53,42,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_12px_22px_rgba(70,53,42,0.16)]"
+                />
+              </div>
+            );
 
             return (
               <li key={channel.id}>
@@ -129,9 +125,7 @@ export default async function OTAChannels({
                       platform: channel.name,
                     })}
                     className={`
-                      ${cardClassName}
-                      hover:border-[#b9876b]
-                      hover:bg-white
+                      ${logoContainerClassName}
                       focus-visible:outline
                       focus-visible:outline-2
                       focus-visible:outline-offset-2
@@ -139,19 +133,9 @@ export default async function OTAChannels({
                     `}
                   >
                     {logo}
-
-                    <FiArrowUpRight
-                      aria-hidden="true"
-                      className="
-                        absolute right-3 top-3
-                        text-sm text-[#b9876b]
-                        opacity-60 transition-opacity
-                        group-hover:opacity-100
-                      "
-                    />
                   </a>
                 ) : (
-                  <div className={cardClassName}>
+                  <div className={logoContainerClassName}>
                     {logo}
                   </div>
                 )}

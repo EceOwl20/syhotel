@@ -5,6 +5,7 @@ import ContactSection from "@/components/contact/ContactSection";
 import StaticPageJsonLd from "@/components/seo/StaticPageJsonLd";
 import { createTranslatedMetadata } from "@/lib/metadata";
 import OTAChannels from "@/components/generalComponents/OTAChannels";
+import ReviewChannels from "@/components/generalComponents/ReviewChannels";
 
 export const generateMetadata = createTranslatedMetadata(
   "contact",
@@ -42,8 +43,7 @@ export default async function ContactPage() {
         mapTitle={t("mapTitle")}
       />
 
-        
-
+<ReviewChannels locale={locale} />
     </main>
   );
 }

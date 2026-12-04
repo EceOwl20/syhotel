@@ -1,11 +1,12 @@
 
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import type { RoomDetail } from "@/data/roomTypes";
 import RoomGallery from "./RoomGallery";
 import RoomServices from "./RoomServices";
 import RoomFeatures from "./RoomFeatures";
 import MainBanner from "../HomeComponents/MainBanner";
 import "../../public/fonts/flaticon/flaticon_hotel.min.css";
+import OTAChannels from "@/components/generalComponents/OTAChannels";
 
 type Props = {
   room: RoomDetail;
@@ -22,6 +23,7 @@ export default async function RoomDetailSection({ room }: Props) {
     alt: image.alt,
   }));
 
+   const locale = await getLocale();
    const t = await getTranslations("Rooms");
 
   return (
@@ -31,6 +33,8 @@ export default async function RoomDetailSection({ room }: Props) {
       {slides.length > 0 && (
         <MainBanner slides={slides} />
       )}
+
+      <OTAChannels locale={locale} />
 
       {/* Room header */}
       <section className="mx-auto max-w-[1800px] px-0 pt-7 md:px-8 lg:pt-16">

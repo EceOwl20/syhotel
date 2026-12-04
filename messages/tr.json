@@ -1181,5 +1181,13 @@
   "title": "Bizi Keşfedebileceğiniz Platformlar",
   "description": "Dünyanın önde gelen seyahat platformlarında SY Hotels deneyimini keşfedin.",
   "visitPlatform": "{platform} platformunda bizi keşfedin (yeni sekmede açılır)"
+},
+
+"ReviewChannels": {
+  "label": "Görüşleriniz Değerli",
+  "title": "Deneyiminizi Paylaşın",
+  "description": "SY Hotels Luxury Belek deneyiminizi tercih ettiğiniz platformda paylaşarak gelecekteki misafirlerimize ilham verin.",
+  "cardAction": "Yorumları Görüntüleyin",
+  "visitPlatform": "{platform} üzerindeki yorumları görüntüleyin ve deneyiminizi paylaşın (yeni sekmede açılır)"
 }
 }

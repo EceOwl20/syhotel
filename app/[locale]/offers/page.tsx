@@ -8,6 +8,7 @@ import OffersBenefits from "@/components/offers/OffersBenefits";
 import OffersMomentsCarousel from "@/components/offers/OffersMomentsCarousel";
 import OffersFlights2 from "@/components/offers/OffersFlights2";
 import OTAChannels from "@/components/generalComponents/OTAChannels";
+import ReviewChannels from "@/components/generalComponents/ReviewChannels";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -106,7 +107,7 @@ const showcaseOffers = [
 
       <OffersBenefits locale={locale} />
 
-       <OTAChannels locale={locale} />
+       <ReviewChannels locale={locale} />
 
       <OffersMomentsCarousel
   slides={momentSlides}
@@ -158,7 +159,7 @@ const showcaseOffers = [
         emailLabel={t("emailLabel")}
       />
 
-       
+       <OTAChannels locale={locale} />
 
     </main>
   );

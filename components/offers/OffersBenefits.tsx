@@ -31,7 +31,7 @@ export default async function OffersBenefits({ locale }: Props) {
   };
 
   return (
-    <section className="w-full bg-[#f8f6f3] px-5 py-10 md:px-8 md:py-16 lg:pb-20">
+    <section className="w-full bg-[#f8f6f3] px-5 py-5 md:px-8 md:py-8 lg:pb-10">
       <div className="mx-auto max-w-[1650px] 3xl:max-w-[1800px]">
         {/* MAIN LAYOUT */}
         <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">

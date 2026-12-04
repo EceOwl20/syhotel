@@ -21,6 +21,7 @@ import { createTranslatedMetadata } from "@/lib/metadata";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildHomeJsonLd } from "@/lib/structureData/home";
 import OTAChannels from "@/components/generalComponents/OTAChannels";
+import ReviewChannels from "@/components/generalComponents/ReviewChannels";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -116,7 +117,7 @@ const slides = [
 
 
   return (
-    <main className="flex w-full flex-col items-center justify-center lg:gap-10 bg-[#f0eae5] pb-0 lg:pb-20">
+    <main className="flex w-full flex-col items-center justify-center lg:gap-10 bg-[#f0eae5]">
       {/* Structured Data */}
     <JsonLd data={homeJsonLd} />
 
@@ -124,10 +125,12 @@ const slides = [
       <div className="w-full">
         <MainBanner slides={slides} />
         {locale !== "tr" && <ReservationWidget locale={locale} />}
+
+        <OTAChannels locale={locale} />
+
       </div>
 
-      <OTAChannels locale={locale} />
-
+      
       {/* Particle Logo */}
       <ParticleLogo
         src="/logo/logo_favicon1.webp"
@@ -231,7 +234,7 @@ const slides = [
         />
       </div>
 
-      
+      <ReviewChannels locale={locale} />
 
     </main>
   );

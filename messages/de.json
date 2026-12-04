@@ -1192,5 +1192,13 @@
   "title": "Entdecken Sie uns auf führenden Reiseplattformen",
   "description": "Entdecken Sie das SY Hotels Erlebnis auf den weltweit führenden Reiseplattformen.",
   "visitPlatform": "Entdecken Sie uns auf {platform} (öffnet in einem neuen Tab)"
+},
+
+"ReviewChannels": {
+  "label": "Ihre Meinung zählt",
+  "title": "Teilen Sie Ihre Erfahrung",
+  "description": "Teilen Sie Ihre Erfahrung im SY Hotels Luxury Belek auf Ihrer bevorzugten Plattform und inspirieren Sie zukünftige Gäste.",
+  "cardAction": "Bewertungen ansehen",
+  "visitPlatform": "Bewertungen auf {platform} ansehen und Ihre Erfahrung teilen (öffnet in einem neuen Tab)"
 }
 }

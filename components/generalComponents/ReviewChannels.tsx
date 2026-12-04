@@ -26,7 +26,7 @@ export default async function ReviewChannels({
   return (
     <section
       aria-labelledby="review-channels-title"
-      className="w-full bg-[#f8f6f3] px-5 py-12 md:px-8 md:py-16 lg:py-20"
+      className="review-channels-deferred w-full bg-[#f8f6f3] px-5 py-12 md:px-8 md:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="mx-auto mb-2 max-w-[760px] text-center md:mb-7 lg:mb-10">
@@ -76,6 +76,8 @@ export default async function ReviewChannels({
                       alt={channel.name}
                       fill
                       sizes={`${channel.logoWidth}px`}
+                      fetchPriority="low"
+                      unoptimized
                       className="object-contain drop-shadow-[0_8px_16px_rgba(70,53,42,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_12px_22px_rgba(70,53,42,0.16)]"
                     />
                   </div>

@@ -41,6 +41,7 @@ export default async function OTAChannels({
         px-5 py-14
         md:px-8 md:py-20
         lg:pt-24
+        ota-channels-deferred
         ${className}
       `}
     >
@@ -109,6 +110,8 @@ export default async function OTAChannels({
                   alt={channel.name}
                   fill
                   sizes={`${channel.logoWidth ?? 200}px`}
+                  fetchPriority="low"
+                  unoptimized
                   className="object-contain drop-shadow-[0_8px_16px_rgba(70,53,42,0.08)] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_12px_22px_rgba(70,53,42,0.16)]"
                 />
               </div>

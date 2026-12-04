@@ -12,6 +12,35 @@ body {
   font-family: var(--font-montserrat), Arial, sans-serif;
 }
 
+.ota-channels-deferred,
+.review-channels-deferred {
+  content-visibility: auto;
+}
+
+.ota-channels-deferred {
+  contain-intrinsic-size: auto 700px;
+}
+
+.review-channels-deferred {
+  contain-intrinsic-size: auto 1000px;
+}
+
+@media (min-width: 640px) {
+  .ota-channels-deferred {
+    contain-intrinsic-size: auto 620px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ota-channels-deferred {
+    contain-intrinsic-size: auto 530px;
+  }
+
+  .review-channels-deferred {
+    contain-intrinsic-size: auto 650px;
+  }
+}
+
 @keyframes live-chat-nudge {
   0%,
   74%,

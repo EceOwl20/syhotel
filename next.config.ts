@@ -1,6 +1,51 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+const russianSlugRedirects = [
+  ["/ru/номера-делюкс", "/ru/nomera-delyuks"],
+  [
+    "/ru/семейные-номера-делюкс",
+    "/ru/semeynye-nomera-delyuks",
+  ],
+  [
+    "/ru/номера-делюкс-супериор",
+    "/ru/nomera-delyuks-superior",
+  ],
+  [
+    "/ru/семейные-номера-делюкс-свим-ап",
+    "/ru/semeynye-nomera-delyuks-swim-up",
+  ],
+  [
+    "/ru/номера-делюкс-свим-ап",
+    "/ru/nomera-delyuks-swim-up",
+  ],
+  [
+    "/ru/номера-делюкс-с-неглубоким-бассейном",
+    "/ru/nomera-delyuks-s-neglubokim-basseynom",
+  ],
+  [
+    "/ru/роскошные-двухуровневые-семейные-номера",
+    "/ru/dvukhurovnevye-semeynye-nomera-delyuks",
+  ],
+  [
+    "/ru/номера-делюкс-для-гостей-с-инвалидностью",
+    "/ru/nomera-delyuks-dlya-gostey-s-invalidnostyu",
+  ],
+  ["/ru/пляж", "/ru/plyazh"],
+  ["/ru/для-турагентств", "/ru/dlya-turagentstv"],
+  ["/ru/контакты", "/ru/kontakty"],
+  [
+    "/ru/защита-персональных-данных",
+    "/ru/zashchita-personalnykh-dannykh",
+  ],
+  ["/ru/устойчивое-развитие", "/ru/ustoychivoe-razvitie"],
+  [
+    "/ru/откройте-для-себя-регион",
+    "/ru/otkroyte-dlya-sebya-region",
+  ],
+  ["/ru/общая-информация", "/ru/obshchaya-informatsiya"],
+] as const;
+
 const nextConfig: NextConfig = {
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1600, 1920, 2048, 3840],
@@ -8,6 +53,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...russianSlugRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true as const,
+      })),
       {
         source:
           "/:locale(tr|en|de|ru)/bars/larimar-beach-restaurant",

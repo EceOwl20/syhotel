@@ -171,25 +171,25 @@ This file lists the hotel's official Turkish, English, German, and Russian pages
 - [Главная](https://syhotels.com/ru/)
 - [Предложения](https://syhotels.com/ru/predlozheniya)
 - [Онлайн-бронирование](https://syhotels.com/ru/bronirovanie)
-- [Общая информация](https://syhotels.com/ru/общая-информация)
-- [Контакты](https://syhotels.com/ru/контакты)
+- [Общая информация](https://syhotels.com/ru/obshchaya-informatsiya)
+- [Контакты](https://syhotels.com/ru/kontakty)
 
 ### Номера
 
-- [Номер Делюкс](https://syhotels.com/ru/номера-делюкс)
-- [Семейный номер Делюкс](https://syhotels.com/ru/семейные-номера-делюкс)
-- [Номер Делюкс Супериор](https://syhotels.com/ru/номера-делюкс-супериор)
-- [Семейный номер Делюкс Swim-Up](https://syhotels.com/ru/семейные-номера-делюкс-свим-ап)
-- [Номер Делюкс Swim-Up](https://syhotels.com/ru/номера-делюкс-свим-ап)
-- [Номер Делюкс с неглубоким бассейном](https://syhotels.com/ru/номера-делюкс-с-неглубоким-бассейном)
-- [Двухуровневый семейный номер Делюкс](https://syhotels.com/ru/роскошные-двухуровневые-семейные-номера)
-- [Номер Делюкс для гостей с инвалидностью](https://syhotels.com/ru/номера-делюкс-для-гостей-с-инвалидностью)
+- [Номер Делюкс](https://syhotels.com/ru/nomera-delyuks)
+- [Семейный номер Делюкс](https://syhotels.com/ru/semeynye-nomera-delyuks)
+- [Номер Делюкс Супериор](https://syhotels.com/ru/nomera-delyuks-superior)
+- [Семейный номер Делюкс Swim-Up](https://syhotels.com/ru/semeynye-nomera-delyuks-swim-up)
+- [Номер Делюкс Swim-Up](https://syhotels.com/ru/nomera-delyuks-swim-up)
+- [Номер Делюкс с неглубоким бассейном](https://syhotels.com/ru/nomera-delyuks-s-neglubokim-basseynom)
+- [Двухуровневый семейный номер Делюкс](https://syhotels.com/ru/dvukhurovnevye-semeynye-nomera-delyuks)
+- [Номер Делюкс для гостей с инвалидностью](https://syhotels.com/ru/nomera-delyuks-dlya-gostey-s-invalidnostyu)
 
 ### Инфраструктура и отдых
 
 - [Бассейны](https://syhotels.com/ru/pools)
 - [Аквапарк Mega Splash](https://syhotels.com/ru/aquapark)
-- [Частный пляж](https://syhotels.com/ru/пляж)
+- [Частный пляж](https://syhotels.com/ru/plyazh)
 - [Спа, велнес и фитнес](https://syhotels.com/ru/spa-wellness)
 - [Развлечения и активности](https://syhotels.com/ru/razvlecheniya-i-aktivnosti)
 - [Для детей](https://syhotels.com/ru/dlya-detey)
@@ -207,10 +207,10 @@ This file lists the hotel's official Turkish, English, German, and Russian pages
 
 ### Дополнительная официальная информация
 
-- [Откройте для себя регион](https://syhotels.com/ru/откройте-для-себя-регион)
-- [Устойчивое развитие](https://syhotels.com/ru/устойчивое-развитие)
-- [Для турагентств](https://syhotels.com/ru/для-турагентств)
-- [Защита персональных данных](https://syhotels.com/ru/защита-персональных-данных)
+- [Откройте для себя регион](https://syhotels.com/ru/otkroyte-dlya-sebya-region)
+- [Устойчивое развитие](https://syhotels.com/ru/ustoychivoe-razvitie)
+- [Для турагентств](https://syhotels.com/ru/dlya-turagentstv)
+- [Защита персональных данных](https://syhotels.com/ru/zashchita-personalnykh-dannykh)
 
 ## Shared contact details
 

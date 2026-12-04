@@ -23,7 +23,7 @@ export const routing = defineRouting({
       tr: "/deluxe-odalar",
       en: "/rooms/deluxe-rooms",
       de: "/deluxe-zimmer",
-      ru: "/номера-делюкс",
+      ru: "/nomera-delyuks",
     },
 
     // Deluxe Family Rooms
@@ -31,7 +31,7 @@ export const routing = defineRouting({
       tr: "/deluxe-aile-odalari",
       en: "/rooms/deluxe-family-rooms",
       de: "/deluxe-familienzimmer",
-      ru: "/семейные-номера-делюкс",
+      ru: "/semeynye-nomera-delyuks",
     },
 
     // Deluxe Superior Rooms
@@ -39,7 +39,7 @@ export const routing = defineRouting({
       tr: "/deluxe-superior-odalar",
       en: "/rooms/deluxe-superior-rooms",
       de: "/deluxe-superior-zimmer",
-      ru: "/номера-делюкс-супериор",
+      ru: "/nomera-delyuks-superior",
     },
 
     // Deluxe Swim-Up Family Rooms
@@ -47,7 +47,7 @@ export const routing = defineRouting({
       tr: "/deluxe-swimup-aile-odalari",
       en: "/rooms/deluxe-swimup-family-rooms",
       de: "/deluxe-swimup-familienzimmer",
-      ru: "/семейные-номера-делюкс-свим-ап",
+      ru: "/semeynye-nomera-delyuks-swim-up",
     },
 
     // Deluxe Swim-Up Rooms
@@ -55,7 +55,7 @@ export const routing = defineRouting({
       tr: "/deluxe-swimup-odalar",
       en: "/rooms/deluxe-swimup-rooms",
       de: "/deluxe-swimup-zimmer",
-      ru: "/номера-делюкс-свим-ап",
+      ru: "/nomera-delyuks-swim-up",
     },
 
     // Deluxe Shallow Pool Rooms
@@ -63,7 +63,7 @@ export const routing = defineRouting({
       tr: "/deluxe-sig-havuzlu-odalar",
       en: "/rooms/deluxe-shallow-pool-rooms",
       de: "/deluxe-zimmer-mit-flachwasserpool",
-      ru: "/номера-делюкс-с-неглубоким-бассейном",
+      ru: "/nomera-delyuks-s-neglubokim-basseynom",
     },
 
     // Deluxe Duplex Family Rooms
@@ -71,7 +71,7 @@ export const routing = defineRouting({
       tr: "/deluxe-dubleks-aile-odalari",
       en: "/rooms/deluxe-duplex-family-rooms",
       de: "/deluxe-duplex-familien-zimmer",
-      ru: "/роскошные-двухуровневые-семейные-номера",
+      ru: "/dvukhurovnevye-semeynye-nomera-delyuks",
     },
 
     // Deluxe Accessible Rooms
@@ -79,7 +79,7 @@ export const routing = defineRouting({
       tr: "/deluxe-engelli-odalari",
       en: "/rooms/deluxe-handicap-rooms",
       de: "/barrierefreie-deluxe-zimmer",
-      ru: "/номера-делюкс-для-гостей-с-инвалидностью",
+      ru: "/nomera-delyuks-dlya-gostey-s-invalidnostyu",
     },
 
     // Dynamic fallback
@@ -106,7 +106,7 @@ export const routing = defineRouting({
   tr: "/sahil",
   en: "/beach",
   de: "/strand",
-  ru: "/пляж",
+  ru: "/plyazh",
 },
 
  "/activities": {
@@ -135,34 +135,34 @@ export const routing = defineRouting({
   tr: "/acentalar-icin",
   en: "/for-agencies",
   de: "/fuer-reisebueros",
-  ru: "/для-турагентств",
+  ru: "/dlya-turagentstv",
 },
 
  "/contact": {
   tr: "/iletisim",
   en: "/contact",
   de: "/kontakt",
-  ru: "/контакты",
+  ru: "/kontakty",
 },
 
  "/kvkk": {
   tr: "/kisisel-verilerin-korunmasi",
   en: "/personal-data-protection",
   de: "/schutz-personenbezogener-daten",
-  ru: "/защита-персональных-данных",
+  ru: "/zashchita-personalnykh-dannykh",
 },
 
   "/sustainability": {
   tr: "/surdurulebilirlik",
   en: "/sustainability",
   de: "/nachhaltigkeit",
-  ru: "/устойчивое-развитие",
+  ru: "/ustoychivoe-razvitie",
 },
   "/explore-region": {
   tr: "/bolgeyi-kesfedin",
   en: "/explore-region",
   de: "/region-entdecken",
-  ru: "/откройте-для-себя-регион",
+  ru: "/otkroyte-dlya-sebya-region",
 },
 
 
@@ -180,7 +180,7 @@ export const routing = defineRouting({
   tr: "/genel-bilgilendirme",
   en: "/general-information",
   de: "/allgemeine-informationen",
-  ru: "/общая-информация",
+  ru: "/obshchaya-informatsiya",
 },
 
 "/reservation": {

@@ -38,9 +38,9 @@ export default async function OTAChannels({
       aria-label={t("title")}
       className={`
         w-full bg-[#f8f6f3]
-        px-5 py-14
-        md:px-8 md:py-20
-        lg:pt-24
+        px-5 py-10
+        md:px-8 md:py-16
+        lg:pt-20
         ota-channels-deferred
         ${className}
       `}
@@ -49,7 +49,7 @@ export default async function OTAChannels({
 
         {/* SECTION HEADER */}
         {showHeading && (
-          <div className="mx-auto mb-10 max-w-[700px] text-center md:mb-14">
+          <div className="mx-auto mb-1 max-w-[700px] text-center md:mb-2">
 
             <span
               className="

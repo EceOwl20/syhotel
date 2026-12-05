@@ -26,10 +26,10 @@ export default async function ReviewChannels({
   return (
     <section
       aria-labelledby="review-channels-title"
-      className="review-channels-deferred w-full bg-[#f8f6f3] px-5 py-12 md:px-8 md:py-16 lg:py-20"
+      className="review-channels-deferred w-full bg-[#f8f6f3] px-5 py-10 md:px-8 md:py-14 lg:py-18"
     >
       <div className="mx-auto max-w-[1500px]">
-        <div className="mx-auto mb-2 max-w-[760px] text-center md:mb-7 lg:mb-10">
+        <div className="mx-auto mb-0 max-w-[760px] text-center md:mb-2 lg:mb-4">
           <span className="text-[10px] font-light uppercase tracking-[0.25em] text-[#9d765e] md:text-xs">
             {t("label")}
           </span>

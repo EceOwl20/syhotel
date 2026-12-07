@@ -127,12 +127,13 @@ export default async function OffersBenefits({ locale }: Props) {
                     <div className="flex min-w-0 items-center gap-2">
                       {rating.logo && (
                         <div
-                          className="relative max-h-20 max-w-[120px] shrink-0"
+                          className="relative max-h-20 max-w-[135px] shrink-0"
                           style={{
                             width: rating.logoWidth ?? 68,
                             height: rating.logoHeight ?? 68,
                           }}
                         >
+                          {/*logo image*/}
                           <Image
                             src={rating.logo}
                             alt=""

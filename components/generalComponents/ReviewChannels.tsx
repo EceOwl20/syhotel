@@ -65,7 +65,7 @@ export default async function ReviewChannels({
               >
                 <div className="flex h-[140px] w-full items-end justify-center">
                   <div
-                    className="relative max-h-[145px] max-w-full shrink-0"
+                    className="relative max-h-[155px] max-w-full shrink-0"
                     style={{
                       width: channel.logoWidth,
                       height: channel.logoHeight,

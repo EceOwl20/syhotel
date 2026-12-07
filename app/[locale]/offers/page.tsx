@@ -107,7 +107,7 @@ const showcaseOffers = [
 
       <OffersBenefits locale={locale} />
 
-       <ReviewChannels locale={locale} />
+     <OTAChannels locale={locale} />
 
       <OffersMomentsCarousel
   slides={momentSlides}
@@ -159,7 +159,8 @@ const showcaseOffers = [
         emailLabel={t("emailLabel")}
       />
 
-       <OTAChannels locale={locale} />
+      
+       <ReviewChannels locale={locale} />
 
     </main>
   );

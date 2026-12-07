@@ -20,8 +20,8 @@ export const otaChannels: OTAChannel[] = [
     id: "expedia",
     name: "Expedia",
     logo: "/images/ota/expedia.svg",
-    logoWidth: 205,
-    logoHeight: 140,
+    logoWidth: 155,
+    logoHeight: 120,
     href:"https://www.expedia.com/"
   },
 //   {
@@ -43,7 +43,7 @@ export const otaChannels: OTAChannel[] = [
     name: "HyperGuest",
     logo: "/images/ota/HyperGuest.svg",
     logoWidth: 240,
-    logoHeight: 140,
+    logoHeight: 150,
     // href:"https://www.hyperguest.com/tr"
   },
   {
@@ -51,7 +51,7 @@ export const otaChannels: OTAChannel[] = [
     name: "Agoda",
     logo: "/images/ota/agoda.svg",
     logoWidth: 200,
-    logoHeight: 130,
+    logoHeight: 140,
     href:"https://www.agoda.com/"
   },
   {

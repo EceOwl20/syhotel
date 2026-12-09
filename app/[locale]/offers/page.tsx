@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createTranslatedMetadata } from "@/lib/metadata";
-
 import OfferShowcase from "@/components/offers/OfferShowcase";
 import OffersExperience from "@/components/offers/OffersExperience";
 import OffersContact from "@/components/offers/OffersContact";
@@ -9,6 +8,7 @@ import OffersMomentsCarousel from "@/components/offers/OffersMomentsCarousel";
 import OffersFlights2 from "@/components/offers/OffersFlights2";
 import OTAChannels from "@/components/generalComponents/OTAChannels";
 import ReviewChannels from "@/components/generalComponents/ReviewChannels";
+import ReservationWidget from "@/components/HomeComponents/ReservationWidget";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -106,6 +106,7 @@ const showcaseOffers = [
       /> */}
 
       <OffersBenefits locale={locale} />
+       {locale !== "tr" && <ReservationWidget locale={locale} />}
 
      <OTAChannels locale={locale} />
 

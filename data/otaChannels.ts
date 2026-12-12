@@ -14,7 +14,7 @@ export const otaChannels: OTAChannel[] = [
     logo: "/images/ota/booking.svg",
     logoWidth: 230,
     logoHeight: 160,
-    // href:"https://www.booking.com/"
+    href: "https://www.booking.com/hotel/tr/sy-hotels-belek.html",
   },
   {
     id: "expedia",
@@ -22,7 +22,7 @@ export const otaChannels: OTAChannel[] = [
     logo: "/images/ota/expedia.svg",
     logoWidth: 155,
     logoHeight: 120,
-    href:"https://www.expedia.com/"
+    href: "https://www.expedia.com/Serik-Hotels-Sy-Hotels-Belek.h112329850.Hotel-Information",
   },
 //   {
 //     id: "google",
@@ -52,7 +52,7 @@ export const otaChannels: OTAChannel[] = [
     logo: "/images/ota/agoda.svg",
     logoWidth: 200,
     logoHeight: 140,
-    href:"https://www.agoda.com/"
+    href: "https://www.agoda.com/sy-hotels-belek/hotel/akkinlar-tr.html",
   },
   {
     id: "emergingtravel",

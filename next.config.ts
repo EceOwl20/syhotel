@@ -83,6 +83,12 @@ const nextConfig: NextConfig = {
       },
 
       {
+  source: "/de/de-kontakt",
+  destination: "/de/kontakt",
+  statusCode: 301,
+},
+
+      {
         source: "/en/en-deluxe-swim-up-family-rooms/",
         destination: "/en/rooms/deluxe-swimup-family-rooms",
         permanent: true,

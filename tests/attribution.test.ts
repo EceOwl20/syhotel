@@ -42,13 +42,22 @@ describe("attribution parameters", () => {
     });
   });
 
-  it("limits each attribution value to 500 characters", () => {
+it.each([500, 501, 600])(
+  "limits an attribution value of %i characters to a maximum of 500",
+  (length) => {
+    const value = "x".repeat(length);
+
     const result = getAttributionParams(
-      new URLSearchParams({ utm_content: "x".repeat(600) }),
+      new URLSearchParams({
+        utm_content: value,
+      }),
     );
 
-    expect(result.get("utm_content")).toHaveLength(500);
-  });
+    expect(result.get("utm_content")).toBe(
+      value.slice(0, 500),
+    );
+  },
+);
 
   it("round-trips encoded attribution values", () => {
     const original = new URLSearchParams({

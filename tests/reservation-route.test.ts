@@ -93,4 +93,74 @@ describe("reservation route", () => {
     );
     expect(response.headers.get("vary")).toContain("X-Country-Code");
   });
+
+  it.each([
+  {
+    country: "DE",
+    locale: "de",
+    expectedPath: "/de/",
+  },
+  {
+    country: "RU",
+    locale: "ru",
+    expectedPath: "/ru/",
+  },
+  {
+    country: "DE",
+    locale: "tr",
+    expectedPath: "/",
+  },
+  {
+    country: "TR",
+    locale: "en",
+    expectedPath: "/en/",
+  },
+  {
+    country: undefined,
+    locale: "tr",
+    expectedPath: "/",
+  },
+])(
+  "preserves booking details for country $country and locale $locale",
+  ({ country, locale, expectedPath }) => {
+    const searchParams = new URLSearchParams({
+      locale,
+      checkIn: "2027-06-10",
+      checkOut: "2027-06-15",
+      adults: "3",
+      utm_source: "google",
+      unknown: "ignored",
+    });
+
+    searchParams.append("childAge", "0");
+    searchParams.append("childAge", "17");
+
+    const response = GET(
+      createRequest(
+        `/api/reservation?${searchParams.toString()}`,
+        { country },
+      ),
+    );
+
+    const destination = new URL(
+      response.headers.get("location")!,
+    );
+
+    expect(response.status).toBe(307);
+
+    expect(destination.origin).toBe(
+      "https://syhotelsbelek.rezervasyonal.com",
+    );
+
+    expect(destination.pathname).toBe(expectedPath);
+
+    expect(Object.fromEntries(destination.searchParams)).toEqual({
+      Checkin: "2027-06-10",
+      Checkout: "2027-06-15",
+      Adult: "3",
+      ChildAges: "0,17",
+      utm_source: "google",
+    });
+  },
+);
 });

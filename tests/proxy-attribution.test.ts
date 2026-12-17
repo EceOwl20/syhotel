@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { describe, expect, it, vi } from "vitest";
+import { GET } from "@/app/api/reservation/route";
 
 vi.mock("next-intl/middleware", () => ({
   default: () => () => NextResponse.next(),
@@ -45,6 +46,7 @@ describe("attribution proxy", () => {
     expect(setCookie).toContain("Secure");
     expect(setCookie).toContain("SameSite=lax");
     expect(setCookie).toContain("Path=/");
+    expect(ATTRIBUTION_COOKIE_MAX_AGE_SECONDS).toBe(1800);
     expect(setCookie).toContain(
       `Max-Age=${ATTRIBUTION_COOKIE_MAX_AGE_SECONDS}`,
     );
@@ -87,4 +89,55 @@ describe("attribution proxy", () => {
       "utm_source=test",
     );
   });
+
+  it("preserves encoded attribution from landing page to reservation URL", () => {
+  const campaign = "Kış & Yaz + Özel = скидка %50";
+  const longContent = "x".repeat(501);
+
+  const landingParams = new URLSearchParams({
+    utm_source: "google",
+    utm_campaign: campaign,
+    utm_content: longContent,
+    unknown: "ignored",
+  });
+
+  const landingResponse = proxy(
+    createRequest(`/de?${landingParams.toString()}`),
+  );
+
+  const cookie = landingResponse.cookies.get(
+    ATTRIBUTION_COOKIE_NAME,
+  );
+
+  expect(cookie).toBeDefined();
+
+  const reservationResponse = GET(
+    createRequest(
+      "/api/reservation?locale=de&adults=2",
+      {
+        country: "DE",
+        cookie: cookie!.value,
+      },
+    ),
+  );
+
+  const destination = new URL(
+    reservationResponse.headers.get("location")!,
+  );
+
+  expect(reservationResponse.status).toBe(307);
+
+  expect(destination.origin).toBe(
+    "https://syhotelsbelek.rezervasyonal.com",
+  );
+
+  expect(destination.pathname).toBe("/de/");
+
+  expect(Object.fromEntries(destination.searchParams)).toEqual({
+    Adult: "2",
+    utm_source: "google",
+    utm_campaign: campaign,
+    utm_content: longContent.slice(0, 500),
+  });
+});
 });

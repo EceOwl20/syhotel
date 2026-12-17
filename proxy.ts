@@ -9,6 +9,7 @@ import {
   ATTRIBUTION_COOKIE_NAME,
   getAttributionParams,
   resolveAttributionParams,
+  serializeAttributionCookie,
 } from "./lib/attribution";
 import {
   getExternalBookingUrl,
@@ -78,14 +79,20 @@ function setAttributionCookie(
 ) {
   if (attributionParams.size === 0) return;
 
+  const cookieValue = serializeAttributionCookie(
+    attributionParams,
+  );
+
   response.cookies.set({
     name: ATTRIBUTION_COOKIE_NAME,
-    value: attributionParams.toString(),
+    value: cookieValue,
     httpOnly: true,
     sameSite: "lax",
     secure: request.nextUrl.protocol === "https:",
     path: "/",
-    maxAge: ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
+    maxAge: cookieValue
+      ? ATTRIBUTION_COOKIE_MAX_AGE_SECONDS
+      : 0,
   });
 }
 

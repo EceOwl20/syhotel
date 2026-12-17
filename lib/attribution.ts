@@ -2,6 +2,7 @@ export const ATTRIBUTION_COOKIE_NAME = "sy_attribution";
 export const ATTRIBUTION_COOKIE_MAX_AGE_SECONDS = 30 * 60;
 
 const MAX_ATTRIBUTION_VALUE_LENGTH = 500;
+const MAX_ATTRIBUTION_COOKIE_PAIR_BYTES = 3800;
 
 const ATTRIBUTION_PARAM_NAMES = [
   "utm_id",
@@ -47,6 +48,33 @@ export function getAttributionParams(searchParams: URLSearchParams) {
   }
 
   return attributionParams;
+}
+
+export function serializeAttributionCookie(
+  attributionParams: URLSearchParams,
+) {
+  const storedParams = new URLSearchParams();
+
+  for (const [name, value] of attributionParams) {
+    const candidate = new URLSearchParams(storedParams);
+
+    candidate.set(name, value);
+
+    // Account for the additional encoding applied by Next.js
+    // when serializing the cookie value.
+    const encodedCookiePair =
+      `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(
+        candidate.toString(),
+      )}`;
+
+    if (
+      encodedCookiePair.length <= MAX_ATTRIBUTION_COOKIE_PAIR_BYTES
+    ) {
+      storedParams.set(name, value);
+    }
+  }
+
+  return storedParams.toString();
 }
 
 export function parseStoredAttribution(value: string | undefined) {

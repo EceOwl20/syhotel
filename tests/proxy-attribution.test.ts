@@ -140,4 +140,110 @@ describe("attribution proxy", () => {
     utm_content: longContent.slice(0, 500),
   });
 });
+
+it("keeps the complete attribution cookie within browser size limits", () => {
+  const landingParams = new URLSearchParams({
+    utm_id: "x".repeat(500),
+    utm_source: "x".repeat(500),
+    utm_medium: "x".repeat(500),
+    utm_campaign: "x".repeat(500),
+    utm_term: "x".repeat(500),
+    utm_content: "x".repeat(500),
+    gclid: "x".repeat(500),
+    fbclid: "x".repeat(500),
+    _gl: "small-value",
+  });
+
+  const response = proxy(
+    createRequest(`/en?${landingParams.toString()}`),
+  );
+
+  const cookie = response.cookies.get(
+    ATTRIBUTION_COOKIE_NAME,
+  );
+
+  const setCookie = response.headers.get("set-cookie")!;
+
+  expect(cookie).toBeDefined();
+
+  expect(
+    new TextEncoder().encode(setCookie).length,
+  ).toBeLessThanOrEqual(4096);
+
+  expect(
+    `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(
+      cookie!.value,
+    )}`.length,
+  ).toBeLessThanOrEqual(3800);
+
+  const storedParams = new URLSearchParams(cookie!.value);
+
+  expect(storedParams.get("utm_source")).toBe("x".repeat(500));
+  expect(storedParams.get("gclid")).toBe("x".repeat(500));
+  expect(storedParams.has("fbclid")).toBe(false);
+  expect(storedParams.get("_gl")).toBe("small-value");
+
+  expect(setCookie).toContain("HttpOnly");
+  expect(setCookie).toContain("Secure");
+  expect(setCookie).toContain("SameSite=lax");
+  expect(setCookie).toContain("Max-Age=1800");
+});
+
+it("clears previous attribution when no current value fits the cookie limit", () => {
+  const landingParams = new URLSearchParams({
+    utm_campaign: "ğ".repeat(500),
+  });
+
+  const response = proxy(
+    createRequest(`/en?${landingParams.toString()}`, {
+      cookie: "utm_source=previous",
+    }),
+  );
+
+  const cookie = response.cookies.get(
+    ATTRIBUTION_COOKIE_NAME,
+  );
+
+  expect(cookie?.value).toBe("");
+
+  expect(response.headers.get("set-cookie")).toContain(
+    "Max-Age=0",
+  );
+});
+
+it("does not apply the cookie size limit to current reservation URL attribution", () => {
+  const campaign = "ğ".repeat(500);
+
+  const searchParams = new URLSearchParams({
+    utm_source: "google",
+    utm_campaign: campaign,
+  });
+
+  const response = proxy(
+    createRequest(
+      `/en/reservation?${searchParams.toString()}`,
+      { country: "DE" },
+    ),
+  );
+
+  const destination = new URL(
+    response.headers.get("location")!,
+  );
+
+  expect(response.status).toBe(307);
+
+  expect(destination.searchParams.get("utm_source")).toBe(
+    "google",
+  );
+
+  expect(destination.searchParams.get("utm_campaign")).toBe(
+    campaign,
+  );
+
+  const cookie = response.cookies.get(
+    ATTRIBUTION_COOKIE_NAME,
+  );
+
+  expect(cookie?.value).toBe("utm_source=google");
+});
 });

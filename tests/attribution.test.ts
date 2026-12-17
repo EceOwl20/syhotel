@@ -5,6 +5,7 @@ import {
   getAttributionParams,
   parseStoredAttribution,
   resolveAttributionParams,
+  serializeAttributionCookie,
 } from "@/lib/attribution";
 
 describe("attribution parameters", () => {
@@ -107,4 +108,68 @@ it.each([500, 501, 600])(
     expect(destination.searchParams.get("utm_source")).toBe("new");
     expect(destination.searchParams.get("utm_campaign")).toBe("winter");
   });
+
+  it("limits the encoded attribution cookie to 3800 bytes", () => {
+  const params = new URLSearchParams({
+    utm_id: "x".repeat(500),
+    utm_source: "x".repeat(500),
+    utm_medium: "x".repeat(500),
+    utm_campaign: "x".repeat(500),
+    utm_term: "x".repeat(500),
+    utm_content: "x".repeat(500),
+    gclid: "x".repeat(500),
+  });
+
+  const baseValue = params.toString();
+
+  params.set("fbclid", "");
+
+  const remainingBytes =
+    3800 -
+    `sy_attribution=${encodeURIComponent(
+      params.toString(),
+    )}`.length;
+
+  params.set("fbclid", "x".repeat(remainingBytes));
+
+  const exactLimit = serializeAttributionCookie(params);
+
+  expect(exactLimit).toBe(params.toString());
+
+  expect(
+    `sy_attribution=${encodeURIComponent(exactLimit)}`.length,
+  ).toBe(3800);
+
+  params.set("fbclid", "x".repeat(remainingBytes + 1));
+
+  const overLimit = serializeAttributionCookie(params);
+
+  expect(overLimit).toBe(baseValue);
+  expect(new URLSearchParams(overLimit).has("fbclid")).toBe(false);
+});
+
+it("skips oversized encoded values while preserving smaller parameters", () => {
+  const params = getAttributionParams(
+    new URLSearchParams({
+      utm_source: "ğ".repeat(500),
+      utm_medium: "cpc",
+      utm_campaign: "Kış & Yaz + Özel = скидка",
+      gclid: "click-id",
+    }),
+  );
+
+  const stored = serializeAttributionCookie(params);
+
+  expect(
+    Object.fromEntries(parseStoredAttribution(stored)),
+  ).toEqual({
+    utm_medium: "cpc",
+    utm_campaign: "Kış & Yaz + Özel = скидка",
+    gclid: "click-id",
+  });
+
+  expect(
+    `sy_attribution=${encodeURIComponent(stored)}`.length,
+  ).toBeLessThanOrEqual(3800);
+});
 });

@@ -1,0 +1,96 @@
+import { NextRequest } from "next/server";
+import { describe, expect, it } from "vitest";
+
+import { GET } from "@/app/api/reservation/route";
+import { ATTRIBUTION_COOKIE_NAME } from "@/lib/attribution";
+
+function createRequest(
+  path: string,
+  options: { country?: string; cookie?: string } = {},
+) {
+  const headers = new Headers();
+
+  if (options.country) headers.set("x-country-code", options.country);
+  if (options.cookie) {
+    headers.set(
+      "cookie",
+      `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(options.cookie)}`,
+    );
+  }
+
+  return new NextRequest(`https://syhotels.com${path}`, { headers });
+}
+
+describe("reservation route", () => {
+  it("redirects foreign markets with current attribution", () => {
+    const response = GET(
+      createRequest(
+        "/api/reservation?locale=en&utm_source=google&utm_medium=cpc&unknown=value",
+      ),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(response.status).toBe(307);
+    expect(destination.origin).toBe(
+      "https://syhotelsbelek.rezervasyonal.com",
+    );
+    expect(destination.pathname).toBe("/en/");
+    expect(destination.searchParams.get("utm_source")).toBe("google");
+    expect(destination.searchParams.get("utm_medium")).toBe("cpc");
+    expect(destination.searchParams.has("unknown")).toBe(false);
+  });
+
+  it("falls back to attribution stored in the cookie", () => {
+    const response = GET(
+      createRequest("/api/reservation?locale=de", {
+        cookie: "utm_source=newsletter&utm_campaign=winter",
+      }),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(destination.pathname).toBe("/de/");
+    expect(destination.searchParams.get("utm_source")).toBe("newsletter");
+    expect(destination.searchParams.get("utm_campaign")).toBe("winter");
+  });
+
+  it("keeps dates and guest details for the Turkish market", () => {
+    const response = GET(
+      createRequest(
+        "/api/reservation?locale=tr&checkIn=2027-06-10&checkOut=2027-06-15&adults=2&childAge=4&childAge=9&utm_source=test",
+        { country: "TR" },
+      ),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(destination.origin).toBe("https://syhotels.com");
+    expect(destination.pathname).toBe("/tr/rezervasyon");
+    expect(destination.searchParams.get("Checkin")).toBe("2027-06-10");
+    expect(destination.searchParams.get("Checkout")).toBe("2027-06-15");
+    expect(destination.searchParams.get("Adult")).toBe("2");
+    expect(destination.searchParams.get("ChildAges")).toBe("4,9");
+    expect(destination.searchParams.get("utm_source")).toBe("test");
+  });
+
+  it("rejects invalid date and guest values", () => {
+    const response = GET(
+      createRequest(
+        "/api/reservation?locale=en&checkIn=2027-06-15&checkOut=2027-06-10&adults=9&childAge=18",
+      ),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(destination.searchParams.has("Checkin")).toBe(false);
+    expect(destination.searchParams.has("Checkout")).toBe(false);
+    expect(destination.searchParams.has("Adult")).toBe(false);
+    expect(destination.searchParams.has("ChildAges")).toBe(false);
+  });
+
+  it("sets private redirect cache headers", () => {
+    const response = GET(createRequest("/api/reservation?locale=ru"));
+
+    expect(response.headers.get("cache-control")).toBe(
+      "private, no-store, max-age=0",
+    );
+    expect(response.headers.get("vary")).toContain("X-Country-Code");
+  });
+});

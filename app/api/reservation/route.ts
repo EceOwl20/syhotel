@@ -2,6 +2,11 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import {
+  appendAttributionParams,
+  ATTRIBUTION_COOKIE_NAME,
+  resolveAttributionParams,
+} from "@/lib/attribution";
+import {
   getExternalBookingUrl,
   getVisitorCountry,
   isTurkeyTurkishMarket,
@@ -70,6 +75,13 @@ export function GET(request: NextRequest) {
   if (childAges.length > 0) {
     destination.searchParams.set("ChildAges", childAges.join(","));
   }
+
+  const attributionParams = resolveAttributionParams(
+    request.nextUrl.searchParams,
+    request.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value,
+  );
+
+  appendAttributionParams(destination, attributionParams);
 
   const response = NextResponse.redirect(destination, 307);
 

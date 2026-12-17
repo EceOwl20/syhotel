@@ -1,0 +1,90 @@
+import { NextRequest, NextResponse } from "next/server";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next-intl/middleware", () => ({
+  default: () => () => NextResponse.next(),
+}));
+
+import {
+  ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
+  ATTRIBUTION_COOKIE_NAME,
+} from "@/lib/attribution";
+import proxy from "@/proxy";
+
+function createRequest(
+  path: string,
+  options: { country?: string; cookie?: string } = {},
+) {
+  const headers = new Headers();
+
+  if (options.country) headers.set("x-country-code", options.country);
+  if (options.cookie) {
+    headers.set(
+      "cookie",
+      `${ATTRIBUTION_COOKIE_NAME}=${encodeURIComponent(options.cookie)}`,
+    );
+  }
+
+  return new NextRequest(`https://syhotels.com${path}`, { headers });
+}
+
+describe("attribution proxy", () => {
+  it("stores landing-page attribution in a secure HTTP-only cookie", () => {
+    const response = proxy(
+      createRequest(
+        "/en?utm_source=google&utm_medium=cpc&gclid=click-id&unknown=value",
+      ),
+    );
+    const cookie = response.cookies.get(ATTRIBUTION_COOKIE_NAME);
+    const setCookie = response.headers.get("set-cookie")!;
+
+    expect(cookie?.value).toBe(
+      "utm_source=google&utm_medium=cpc&gclid=click-id",
+    );
+    expect(setCookie).toContain("HttpOnly");
+    expect(setCookie).toContain("Secure");
+    expect(setCookie).toContain("SameSite=lax");
+    expect(setCookie).toContain("Path=/");
+    expect(setCookie).toContain(
+      `Max-Age=${ATTRIBUTION_COOKIE_MAX_AGE_SECONDS}`,
+    );
+    expect(setCookie).not.toContain("unknown");
+  });
+
+  it("does not create an attribution cookie without attribution", () => {
+    const response = proxy(createRequest("/en?ordinary=value"));
+
+    expect(response.cookies.get(ATTRIBUTION_COOKIE_NAME)).toBeUndefined();
+  });
+
+  it("redirects a localized reservation path with stored attribution", () => {
+    const response = proxy(
+      createRequest("/en/reservation", {
+        cookie: "utm_source=stored&utm_campaign=summer",
+      }),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(response.status).toBe(307);
+    expect(destination.origin).toBe(
+      "https://syhotelsbelek.rezervasyonal.com",
+    );
+    expect(destination.pathname).toBe("/en/");
+    expect(destination.searchParams.get("utm_source")).toBe("stored");
+    expect(destination.searchParams.get("utm_campaign")).toBe("summer");
+  });
+
+  it("keeps the Turkish reservation page local for the Turkish market", () => {
+    const response = proxy(
+      createRequest("/tr/rezervasyon?utm_source=test", {
+        country: "TR",
+      }),
+    );
+
+    expect(response.status).not.toBe(307);
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value).toBe(
+      "utm_source=test",
+    );
+  });
+});

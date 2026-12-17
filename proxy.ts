@@ -4,6 +4,13 @@ import { NextResponse } from "next/server";
 
 import { routing } from "./i18n/routing";
 import {
+  appendAttributionParams,
+  ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
+  ATTRIBUTION_COOKIE_NAME,
+  getAttributionParams,
+  resolveAttributionParams,
+} from "./lib/attribution";
+import {
   getExternalBookingUrl,
   getVisitorCountry,
   isTurkeyTurkishMarket,
@@ -22,6 +29,9 @@ const RESERVATION_PATH_LOCALES = new Map<string, string>([
 ]);
 
 export default function proxy(request: NextRequest) {
+  const currentAttribution = getAttributionParams(
+    request.nextUrl.searchParams,
+  );
   const locale = RESERVATION_PATH_LOCALES.get(
     request.nextUrl.pathname,
   );
@@ -30,10 +40,15 @@ export default function proxy(request: NextRequest) {
     const country = getVisitorCountry(request.headers);
 
     if (!isTurkeyTurkishMarket(country, locale)) {
-      const response = NextResponse.redirect(
-        new URL(getExternalBookingUrl(locale)),
-        307,
+      const destination = new URL(getExternalBookingUrl(locale));
+      const attributionParams = resolveAttributionParams(
+        request.nextUrl.searchParams,
+        request.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value,
       );
+
+      appendAttributionParams(destination, attributionParams);
+
+      const response = NextResponse.redirect(destination, 307);
 
       response.headers.set(
         "Cache-Control",
@@ -43,12 +58,35 @@ export default function proxy(request: NextRequest) {
         "Vary",
         "X-Country-Code, CF-IPCountry, X-Vercel-IP-Country",
       );
+      setAttributionCookie(response, request, currentAttribution);
 
       return response;
     }
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+
+  setAttributionCookie(response, request, currentAttribution);
+
+  return response;
+}
+
+function setAttributionCookie(
+  response: NextResponse,
+  request: NextRequest,
+  attributionParams: URLSearchParams,
+) {
+  if (attributionParams.size === 0) return;
+
+  response.cookies.set({
+    name: ATTRIBUTION_COOKIE_NAME,
+    value: attributionParams.toString(),
+    httpOnly: true,
+    sameSite: "lax",
+    secure: request.nextUrl.protocol === "https:",
+    path: "/",
+    maxAge: ATTRIBUTION_COOKIE_MAX_AGE_SECONDS,
+  });
 }
 
 export const config = {

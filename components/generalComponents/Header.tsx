@@ -230,6 +230,7 @@ export default function Header() {
 
             {/* RESERVATION BUTTON */}
             <ReservationLink
+              trackingLocation="header"
               aria-hidden={isMenuOpen}
               tabIndex={isMenuOpen ? -1 : 0}
               className={`

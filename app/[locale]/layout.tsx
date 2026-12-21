@@ -16,6 +16,7 @@ import GoogleTagManager from "@/components/generalComponents/GoogleTagManager";
 import MobileBookingBar from "@/components/generalComponents/MobileBookingBar";
 import CampaignPopup from "@/components/generalComponents/CampaignPopup";
 import WebVitalsReporter from "@/components/analytics/WebVitalsReporter";
+import WhatsAppButton from "@/components/generalComponents/WhatsAppButton";
 
 import "../globals.css";
 import BackToTop from "@/components/generalComponents/BackToTop";
@@ -79,6 +80,7 @@ export default async function LocaleLayout({
             <MarketLiveChat />
           </Suspense>
           <MobileBookingBar phoneNumber="+902422054787" />
+          <WhatsAppButton phoneNumber="+902422054787" />
           <CookieConsent />
         </NextIntlClientProvider>
       </body>

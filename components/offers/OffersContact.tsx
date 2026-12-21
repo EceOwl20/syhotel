@@ -44,6 +44,7 @@ export default function OffersContact({
           </p>
 
           <ReservationLink
+            trackingLocation="offers_contact"
             className="group mt-12 inline-flex w-fit items-center gap-10 border border-[#c8b59c] px-8 py-5 text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 hover:bg-[#c8b59c] hover:text-[#252b29]"
           >
             {bookNow}

@@ -1187,6 +1187,10 @@
   "bookNow": "Забронировать"
 },
 
+"WhatsAppButton": {
+  "label": "Написать отелю в WhatsApp"
+},
+
 "OTAChannels": {
   "label": "SY Hotels Luxury Belek",
   "title": "Платформы онлайн-бронирования",

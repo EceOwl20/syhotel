@@ -1200,6 +1200,10 @@
   "bookNow": "Book Now"
 },
 
+"WhatsAppButton": {
+  "label": "Message the hotel on WhatsApp"
+},
+
 "OTAChannels": {
   "label": "SY Hotels Luxury Belek",
   "title": "Online Booking Platforms",

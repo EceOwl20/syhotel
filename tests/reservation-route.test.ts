@@ -94,6 +94,30 @@ describe("reservation route", () => {
     expect(response.headers.get("vary")).toContain("X-Country-Code");
   });
 
+  it("resolves a cross-domain link without redirecting", async () => {
+    const response = GET(
+      createRequest(
+        "/api/reservation?locale=en&resolve=1&utm_source=qa&utm_campaign=cross-domain",
+      ),
+    );
+    const body = (await response.json()) as { url: string };
+    const destination = new URL(body.url);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe(
+      "private, no-store, max-age=0",
+    );
+    expect(destination.origin).toBe(
+      "https://syhotelsbelek.rezervasyonal.com",
+    );
+    expect(destination.pathname).toBe("/en/");
+    expect(destination.searchParams.get("utm_source")).toBe("qa");
+    expect(destination.searchParams.get("utm_campaign")).toBe(
+      "cross-domain",
+    );
+    expect(destination.searchParams.has("resolve")).toBe(false);
+  });
+
   it.each([
   {
     country: "DE",

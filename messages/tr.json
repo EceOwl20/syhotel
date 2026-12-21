@@ -1176,6 +1176,10 @@
   "bookNow": "Hemen Rezervasyon Yap"
 },
 
+"WhatsAppButton": {
+  "label": "WhatsApp üzerinden otele yazın"
+},
+
 "OTAChannels": {
   "label": "SY Hotels Luxury Belek",
   "title": "Online Rezervasyon Platformları",

@@ -112,6 +112,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
 
             {/* Reservation */}
             <ReservationLink
+              trackingLocation="menu"
               onClick={onClose}
               className={menuLinkClass}
             >

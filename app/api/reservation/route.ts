@@ -83,6 +83,18 @@ export function GET(request: NextRequest) {
 
   appendAttributionParams(destination, attributionParams);
 
+  if (request.nextUrl.searchParams.get("resolve") === "1") {
+    return NextResponse.json(
+      { url: destination.toString() },
+      {
+        headers: {
+          "Cache-Control": "private, no-store, max-age=0",
+          Vary: "X-Country-Code, CF-IPCountry, X-Vercel-IP-Country",
+        },
+      },
+    );
+  }
+
   const response = NextResponse.redirect(destination, 307);
 
   response.headers.set("Cache-Control", "private, no-store, max-age=0");

@@ -39,6 +39,7 @@ export default function MobileBookingBar({
       {/* Book Now Button */}
       <div className="mx-auto w-full max-w-[420px] px-[85px]">
         <ReservationLink
+          trackingLocation="mobile_sticky_bar"
           className="
             pointer-events-auto
             flex h-[46px] w-full
@@ -54,6 +55,7 @@ export default function MobileBookingBar({
           {t("bookNow")}
         </ReservationLink>
       </div>
+
     </div>
   );
 }

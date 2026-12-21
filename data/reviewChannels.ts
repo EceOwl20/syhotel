@@ -25,28 +25,12 @@ export const reviewChannels: ReviewChannel[] = [
     logoHeight: 135,
   },
   {
-    id: "hyperguest",
-    name: "HyperGuest",
-    logo: "/images/ota/HyperGuest.svg",
-    href: "https://www.hyperguest.com/",
-    logoWidth: 230,
-    logoHeight: 140,
-  },
-  {
     id: "agoda",
     name: "Agoda",
     logo: "/images/ota/agoda.svg",
     href: "https://www.agoda.com/sy-hotels-belek/hotel/akkinlar-tr.html",
     logoWidth: 215,
     logoHeight: 145,
-  },
-  {
-    id: "emergingtravel",
-    name: "Emerging Travel",
-    logo: "/images/ota/emerging-travel.svg",
-    href: "https://www.emergingtravel.com/",
-    logoWidth: 200,
-    logoHeight: 95,
   },
   {
     id: "tripadvisor",

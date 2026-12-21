@@ -8,6 +8,7 @@ import {
 } from "@/lib/attribution";
 import {
   getExternalBookingUrl,
+  getTurkeyTurkishBookingUrl,
   getVisitorCountry,
   isTurkeyTurkishMarket,
 } from "@/lib/visitorMarket";
@@ -43,7 +44,7 @@ export function GET(request: NextRequest) {
   const locale = request.nextUrl.searchParams.get("locale") ?? "";
   const country = getVisitorCountry(request.headers);
   const destination = isTurkeyTurkishMarket(country, locale)
-    ? new URL("/tr/rezervasyon", request.url)
+    ? new URL(getTurkeyTurkishBookingUrl())
     : new URL(getExternalBookingUrl(locale));
 
   const checkIn = getDateParam(

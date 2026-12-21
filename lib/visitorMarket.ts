@@ -6,6 +6,8 @@ const COUNTRY_HEADER_NAMES = [
 
 const DEFAULT_EXTERNAL_BOOKING_URL =
   "https://syhotelsbelek.rezervasyonal.com/";
+const TURKEY_TURKISH_BOOKING_URL =
+  "https://syhotels.com/tr/rezervasyon";
 
 const EXTERNAL_BOOKING_URLS = {
   tr: DEFAULT_EXTERNAL_BOOKING_URL,
@@ -24,6 +26,10 @@ export function getExternalBookingUrl(locale: string) {
   }
 
   return DEFAULT_EXTERNAL_BOOKING_URL;
+}
+
+export function getTurkeyTurkishBookingUrl() {
+  return TURKEY_TURKISH_BOOKING_URL;
 }
 
 type ReadonlyHeaders = Pick<Headers, "get">;

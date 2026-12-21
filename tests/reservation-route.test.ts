@@ -6,7 +6,11 @@ import { ATTRIBUTION_COOKIE_NAME } from "@/lib/attribution";
 
 function createRequest(
   path: string,
-  options: { country?: string; cookie?: string } = {},
+  options: {
+    country?: string;
+    cookie?: string;
+    origin?: string;
+  } = {},
 ) {
   const headers = new Headers();
 
@@ -18,7 +22,10 @@ function createRequest(
     );
   }
 
-  return new NextRequest(`https://syhotels.com${path}`, { headers });
+  return new NextRequest(
+    `${options.origin ?? "https://syhotels.com"}${path}`,
+    { headers },
+  );
 }
 
 describe("reservation route", () => {
@@ -69,6 +76,18 @@ describe("reservation route", () => {
     expect(destination.searchParams.get("Adult")).toBe("2");
     expect(destination.searchParams.get("ChildAges")).toBe("4,9");
     expect(destination.searchParams.get("utm_source")).toBe("test");
+  });
+
+  it("uses the canonical live URL for the Turkish market on localhost", async () => {
+    const response = GET(
+      createRequest("/api/reservation?locale=tr&resolve=1", {
+        country: "TR",
+        origin: "http://localhost:3015",
+      }),
+    );
+    const body = (await response.json()) as { url: string };
+
+    expect(body.url).toBe("https://syhotels.com/tr/rezervasyon");
   });
 
   it("rejects invalid date and guest values", () => {

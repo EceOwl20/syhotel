@@ -80,7 +80,7 @@ export default async function LocaleLayout({
             <MarketLiveChat />
           </Suspense>
           <MobileBookingBar phoneNumber="+902422054787" />
-          <WhatsAppButton phoneNumber="+902422054787" />
+          {/* <WhatsAppButton phoneNumber="+902422054787" /> */}
           <CookieConsent />
         </NextIntlClientProvider>
       </body>

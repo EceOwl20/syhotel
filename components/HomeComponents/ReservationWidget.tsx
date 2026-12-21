@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, use, useState } from "react";
+import { io } from "next/cache";
 import { useTranslations } from "next-intl";
 import { FiBell, FiMinus, FiPlus } from "react-icons/fi";
+import {
+  getFollowingDate,
+  getHotelToday,
+} from "@/lib/reservationDates";
 
 type ReservationWidgetProps = {
   locale: string;
@@ -17,14 +22,6 @@ type GuestCounterProps = {
   increaseLabel: string;
   onChange: (value: number) => void;
 };
-
-function getFollowingDate(date: string) {
-  const nextDate = new Date(`${date}T00:00:00Z`);
-
-  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
-
-  return nextDate.toISOString().slice(0, 10);
-}
 
 function GuestCounter({
   label,
@@ -73,17 +70,20 @@ function GuestCounter({
   );
 }
 
-export default function ReservationWidget({
+function ReservationWidgetForm({
   locale,
 }: ReservationWidgetProps) {
+  use(io());
+
   const t = useTranslations("ReservationWidget");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [adults, setAdults] = useState(2);
   const [childAges, setChildAges] = useState<number[]>([]);
+  const minimumCheckIn = getHotelToday();
   const minimumCheckOut = checkIn
     ? getFollowingDate(checkIn)
-    : undefined;
+    : getFollowingDate(minimumCheckIn);
 
   function updateChildCount(count: number) {
     setChildAges((current) => {
@@ -124,10 +124,17 @@ export default function ReservationWidget({
             type="date"
             name="checkIn"
             required
+            min={minimumCheckIn || undefined}
+            disabled={!minimumCheckIn}
             value={checkIn}
             onChange={(event) => {
               const nextCheckIn = event.target.value;
               setCheckIn(nextCheckIn);
+
+              if (!nextCheckIn) {
+                setCheckOut("");
+                return;
+              }
 
               if (
                 checkOut &&
@@ -148,7 +155,8 @@ export default function ReservationWidget({
             type="date"
             name="checkOut"
             required
-            min={minimumCheckOut}
+            min={minimumCheckOut || undefined}
+            disabled={!checkIn}
             value={checkOut}
             onChange={(event) => setCheckOut(event.target.value)}
             className="min-w-0 bg-transparent text-[13px] font-normal text-[#6f655e] outline-none [color-scheme:light]"
@@ -183,7 +191,8 @@ export default function ReservationWidget({
         <div className="col-span-2 mt-4 flex items-center justify-center lg:col-span-1 lg:mt-0 lg:pl-8">
           <button
             type="submit"
-            className="group flex min-h-12 w-full items-center justify-center gap-3 border border-[#c9a47b] px-5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#a77b4e] transition-colors duration-300 hover:bg-[#a77b4e] hover:text-white lg:min-h-11"
+            disabled={!minimumCheckIn}
+            className="group flex min-h-12 w-full items-center justify-center gap-3 border border-[#c9a47b] px-5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#a77b4e] transition-colors duration-300 hover:bg-[#a77b4e] hover:text-white disabled:cursor-wait disabled:opacity-60 lg:min-h-11"
           >
             {t("bookNow")}
             <FiBell
@@ -230,5 +239,22 @@ export default function ReservationWidget({
         )}
       </form>
     </section>
+  );
+}
+
+export default function ReservationWidget(props: ReservationWidgetProps) {
+  const t = useTranslations("ReservationWidget");
+
+  return (
+    <Suspense
+      fallback={
+        <section
+          aria-label={t("ariaLabel")}
+          className="relative z-30 min-h-24 w-full border-y border-[#ded8d2] bg-[#fbfaf8] shadow-[0_12px_35px_rgba(61,48,38,0.06)]"
+        />
+      }
+    >
+      <ReservationWidgetForm {...props} />
+    </Suspense>
   );
 }

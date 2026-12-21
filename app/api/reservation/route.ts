@@ -12,19 +12,10 @@ import {
   getVisitorCountry,
   isTurkeyTurkishMarket,
 } from "@/lib/visitorMarket";
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-function getDateParam(value: string | null) {
-  if (!value || !DATE_PATTERN.test(value)) return null;
-
-  const parsedDate = new Date(`${value}T00:00:00Z`);
-
-  return Number.isNaN(parsedDate.getTime()) ||
-    parsedDate.toISOString().slice(0, 10) !== value
-    ? null
-    : value;
-}
+import {
+  getReservationDate,
+  isBookableStay,
+} from "@/lib/reservationDates";
 
 function getIntegerParam(
   value: string | null,
@@ -47,10 +38,10 @@ export function GET(request: NextRequest) {
     ? new URL(getTurkeyTurkishBookingUrl())
     : new URL(getExternalBookingUrl(locale));
 
-  const checkIn = getDateParam(
+  const checkIn = getReservationDate(
     request.nextUrl.searchParams.get("checkIn"),
   );
-  const checkOut = getDateParam(
+  const checkOut = getReservationDate(
     request.nextUrl.searchParams.get("checkOut"),
   );
   const adults = getIntegerParam(
@@ -64,7 +55,7 @@ export function GET(request: NextRequest) {
     .filter((age): age is number => age !== null)
     .slice(0, 6);
 
-  if (checkIn && checkOut && checkOut > checkIn) {
+  if (checkIn && checkOut && isBookableStay(checkIn, checkOut)) {
     destination.searchParams.set("Checkin", checkIn);
     destination.searchParams.set("Checkout", checkOut);
   }

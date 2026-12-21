@@ -104,6 +104,18 @@ describe("reservation route", () => {
     expect(destination.searchParams.has("ChildAges")).toBe(false);
   });
 
+  it("does not forward past dates to the booking engine", () => {
+    const response = GET(
+      createRequest(
+        "/api/reservation?locale=en&checkIn=2020-01-10&checkOut=2020-01-15",
+      ),
+    );
+    const destination = new URL(response.headers.get("location")!);
+
+    expect(destination.searchParams.has("Checkin")).toBe(false);
+    expect(destination.searchParams.has("Checkout")).toBe(false);
+  });
+
   it("sets private redirect cache headers", () => {
     const response = GET(createRequest("/api/reservation?locale=ru"));
 

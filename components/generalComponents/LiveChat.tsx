@@ -14,6 +14,8 @@ import ConnexeaseWelcome from "./ConnexeaseWelcome";
 const CONNEXEASE_CHANNEL_ID = "afcfdef6-9ebe-4c5b-ac37-1890010b1e93";
 const AUTO_OPEN_DELAY_MS = 5_000;
 const AUTO_OPEN_SESSION_KEY = "connexease-auto-opened";
+const MESSENGER_OPEN_SETTLE_MS = 350;
+const MESSENGER_SIZE_EPSILON_PX = 2;
 
 function wasAutoOpenedInSession() {
   try {
@@ -99,6 +101,11 @@ export default function LiveChat() {
     let iframeStyleObserver: MutationObserver | undefined;
     let updateMessengerState: (() => void) | undefined;
     let autoOpenTimer: number | undefined;
+    let openSettleTimer: number | undefined;
+    let messengerIsOpen = false;
+    let messengerIsClosing = false;
+    let previousWidth = 0;
+    let previousHeight = 0;
 
     const observeMessenger = () => {
       const messenger = document.getElementById("web-messenger-container");
@@ -107,8 +114,12 @@ export default function LiveChat() {
 
       updateMessengerState = () => {
         const { width, height } = messenger.getBoundingClientRect();
-        const isOpen = width > 120 || height > 150;
+        const isGeometricallyOpen = width > 120 || height > 150;
         const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+        const isShrinking =
+          messengerIsOpen &&
+          (width < previousWidth - MESSENGER_SIZE_EPSILON_PX ||
+            height < previousHeight - MESSENGER_SIZE_EPSILON_PX);
 
         const setImportantStyle = (property: string, value: string) => {
           if (
@@ -121,30 +132,72 @@ export default function LiveChat() {
           messenger.style.setProperty(property, value, "important");
         };
 
-  //       setImportantStyle("right", isDesktop ? "0.375rem" : "-0.125rem");
-  //       setImportantStyle("bottom", isDesktop ? "0.4375rem" : "-0.5625rem");
-  //       // Keep the provider iframe in the hit-testing tree. The branded
-  //       // launcher sits above it visually while pointer events pass through.
-  // setImportantStyle("opacity", "1");
+        const showClosedLauncher = (providerOpacity: "0" | "1") => {
+          setImportantStyle("clip-path", "circle(28px at 50% 50%)");
+          setImportantStyle(
+            "-webkit-clip-path",
+            "circle(28px at 50% 50%)",
+          );
+          setImportantStyle("opacity", providerOpacity);
+          setImportantStyle("z-index", "9998");
+          messengerIsOpen = false;
+          setIsMessengerOpen(false);
+        };
 
-setImportantStyle("right", isDesktop ? "0.375rem" : "-0.125rem");
-setImportantStyle("bottom", isDesktop ? "0.4375rem" : "-0.5625rem");
+        setImportantStyle("right", isDesktop ? "0.375rem" : "-0.125rem");
+        setImportantStyle("bottom", isDesktop ? "0.4375rem" : "-0.5625rem");
 
-setImportantStyle("opacity", "1");
+        if (!isGeometricallyOpen) {
+          messengerIsClosing = false;
+          if (openSettleTimer !== undefined) {
+            window.clearTimeout(openSettleTimer);
+            openSettleTimer = undefined;
+          }
+          // Opacity does not remove the iframe from hit testing, so the native
+          // launcher remains clickable beneath the branded button.
+          showClosedLauncher("1");
+        } else if (isShrinking || messengerIsClosing) {
+          messengerIsClosing = true;
+          if (openSettleTimer !== undefined) {
+            window.clearTimeout(openSettleTimer);
+            openSettleTimer = undefined;
+          }
+          showClosedLauncher("0");
+        } else if (!messengerIsOpen && openSettleTimer === undefined) {
+          // Keep Smooch's native launcher below our branded icon until the
+          // opening animation has completed, so its fallback image/text cannot
+          // flash across the custom button.
+          setImportantStyle("clip-path", "none");
+          setImportantStyle("-webkit-clip-path", "none");
+          setImportantStyle("opacity", "0");
+          setImportantStyle("z-index", "9998");
 
-setImportantStyle(
-  "clip-path",
-  isOpen ? "none" : "circle(28px at 50% 50%)",
-);
+          openSettleTimer = window.setTimeout(() => {
+            openSettleTimer = undefined;
 
-setImportantStyle(
-  "-webkit-clip-path",
-  isOpen ? "none" : "circle(28px at 50% 50%)",
-);
+            const settledBounds = messenger.getBoundingClientRect();
+            const isStillOpen =
+              settledBounds.width > 120 || settledBounds.height > 150;
 
-        setImportantStyle("z-index", isOpen ? "10001" : "9998");
-        setIsMessengerOpen(isOpen);
-        if (isOpen) setIsWelcomeVisible(false);
+            if (!isStillOpen || messengerIsClosing) return;
+
+            setImportantStyle("opacity", "1");
+            setImportantStyle("z-index", "10001");
+            messengerIsOpen = true;
+            setIsMessengerOpen(true);
+            setIsWelcomeVisible(false);
+            previousWidth = settledBounds.width;
+            previousHeight = settledBounds.height;
+          }, MESSENGER_OPEN_SETTLE_MS);
+        } else if (messengerIsOpen) {
+          setImportantStyle("clip-path", "none");
+          setImportantStyle("-webkit-clip-path", "none");
+          setImportantStyle("opacity", "1");
+          setImportantStyle("z-index", "10001");
+        }
+
+        previousWidth = width;
+        previousHeight = height;
       };
 
       resizeObserver = new ResizeObserver(updateMessengerState);
@@ -195,6 +248,9 @@ setImportantStyle(
       iframeStyleObserver?.disconnect();
       if (autoOpenTimer !== undefined) {
         window.clearTimeout(autoOpenTimer);
+      }
+      if (openSettleTimer !== undefined) {
+        window.clearTimeout(openSettleTimer);
       }
       if (updateMessengerState) {
         window.removeEventListener("resize", updateMessengerState);
@@ -309,7 +365,7 @@ setImportantStyle(
           flex h-14 w-14 items-center justify-center rounded-full
           border border-white/35 bg-[#b99d75] text-white
           shadow-[0_6px_22px_rgba(0,0,0,0.28)]
-          transition-[opacity,transform] duration-300
+          transition-transform duration-300
           pointer-events-none md:right-[13px] md:bottom-6
           ${isMessengerOpen ? "scale-75 opacity-0" : "scale-100 opacity-100"}`}
       >

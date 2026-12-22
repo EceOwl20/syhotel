@@ -9,6 +9,7 @@ import sunsetImage from "@/public/images/gunbatimi.webp";
 import { IoLogoFacebook } from "react-icons/io";
 import { AiOutlineInstagram } from "react-icons/ai";
 import CookiePreferencesButton from "./CookiePreferencesButton";
+import TrackedPhoneLink from "@/components/analytics/TrackedPhoneLink";
 
 const corporateLinks = [
   {
@@ -117,23 +118,25 @@ export default async function Footer() {
               <div>
                 <p>{t("reservation")}</p>
 
-                <a
-                  href="tel:+902422054787"
+                <TrackedPhoneLink
+                  phoneNumber="+902422054787"
+                  trackingLocation="footer_reservation"
                   className="transition-colors duration-300 hover:text-[#eee1d3]"
                 >
                   0 242 205 47 87
-                </a>
+                </TrackedPhoneLink>
               </div>
 
               <div>
                 <p>{t("hotelContact")}</p>
 
-                <a
-                  href="tel:+902422054780"
+                <TrackedPhoneLink
+                  phoneNumber="+902422054780"
+                  trackingLocation="footer_hotel"
                   className="transition-colors duration-300 hover:text-[#eee1d3]"
                 >
                   0 242 205 47 80
-                </a>
+                </TrackedPhoneLink>
               </div>
 
                <a

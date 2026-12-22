@@ -3,6 +3,7 @@ import {
   FaPhone,
   FaEnvelope,
 } from "react-icons/fa6";
+import TrackedPhoneLink from "@/components/analytics/TrackedPhoneLink";
 
 type ContactSectionProps = {
   title: string;
@@ -64,8 +65,9 @@ export default function ContactSection({
           </div>
 
           {/* RESERVATION PHONE */}
-          <a
-            href={contact.reservationPhoneHref}
+          <TrackedPhoneLink
+            phoneNumber={contact.reservationPhoneHref}
+            trackingLocation="contact_reservation"
             className="flex items-center gap-3 transition-opacity duration-300 hover:opacity-60"
           >
             <FaPhone size={13} />
@@ -73,10 +75,11 @@ export default function ContactSection({
             <span>
               {reservationLabel}: {contact.reservationPhone}
             </span>
-          </a>
+          </TrackedPhoneLink>
 
-          <a
-            href={contact.hotelPhoneHref}
+          <TrackedPhoneLink
+            phoneNumber={contact.hotelPhoneHref}
+            trackingLocation="contact_hotel"
             className="flex items-center gap-3 transition-opacity duration-300 hover:opacity-60"
           >
             <FaPhone size={13} />
@@ -84,7 +87,7 @@ export default function ContactSection({
             <span>
               {hotelPhoneLabel}: {contact.hotelPhone}
             </span>
-          </a>
+          </TrackedPhoneLink>
 
 
           {/* GENERAL EMAIL */}

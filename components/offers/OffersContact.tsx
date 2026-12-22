@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FiArrowUpRight, FiPhone, FiMail } from "react-icons/fi";
 import ReservationLink from "@/components/generalComponents/ReservationLink";
+import TrackedPhoneLink from "@/components/analytics/TrackedPhoneLink";
 import img1 from "@/public/images/rooms/deluxeRoom/deluxe-rooms-3.webp";
 
 type Props = {
@@ -83,8 +84,9 @@ export default function OffersContact({
             </h3>
           </div>
 
-          <a
-            href="tel:+902422054787"
+          <TrackedPhoneLink
+            phoneNumber="+902422054787"
+            trackingLocation="offers_contact"
             className="group flex items-center gap-4"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#948475]/50 transition-colors group-hover:bg-[#948475] group-hover:text-white">
@@ -100,7 +102,7 @@ export default function OffersContact({
                 +90 242 205 47 87
               </span>
             </span>
-          </a>
+          </TrackedPhoneLink>
 
           <a
             href="mailto:callcenter@syhotels.com"

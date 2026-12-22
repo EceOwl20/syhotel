@@ -11,6 +11,7 @@ import Image from "next/image";
 import HomeIcon from "./icons/HomeIcon";
 import PhoneIcon from "./icons/PhoneIcon";
 import ReservationLink from "./ReservationLink";
+import TrackedPhoneLink from "@/components/analytics/TrackedPhoneLink";
 import logo from "@/public/logo/sy-logo.svg";
 
 const loadMenuOverlay = () => import("./MenuOverlay");
@@ -201,12 +202,13 @@ export default function Header() {
               />
             </button>
 
-            <a
-              href="tel:+902422054787"
+            <TrackedPhoneLink
+              phoneNumber="+902422054787"
+              trackingLocation="header"
               aria-label={t("callUs")}
             >
               <PhoneIcon className="h-5 w-5" />
-            </a>
+            </TrackedPhoneLink>
           </div>
 
           {/* CENTER LOGO - ALWAYS CENTERED */}

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { FiPhone } from "react-icons/fi";
+import TrackedPhoneLink from "@/components/analytics/TrackedPhoneLink";
 import ReservationLink from "./ReservationLink";
 
 type MobileBookingBarProps = {
@@ -16,8 +17,9 @@ export default function MobileBookingBar({
   return (
     <div className="pointer-events-none fixed bottom-3 left-0 z-40 w-full md:hidden">
       {/* Phone Button */}
-      <a
-        href={`tel:${phoneNumber}`}
+      <TrackedPhoneLink
+        phoneNumber={phoneNumber}
+        trackingLocation="mobile_sticky_bar"
         aria-label={t("callHotel")}
         className="
           pointer-events-auto
@@ -34,7 +36,7 @@ export default function MobileBookingBar({
           className="animate-phone-ring"
           aria-hidden="true"
         />
-      </a>
+      </TrackedPhoneLink>
 
       {/* Book Now Button */}
       <div className="mx-auto w-full max-w-[420px] px-[85px]">

@@ -4,6 +4,7 @@ import { Suspense, use, useState } from "react";
 import { io } from "next/cache";
 import { useTranslations } from "next-intl";
 import { FiBell, FiMinus, FiPlus } from "react-icons/fi";
+import { pushAnalyticsEvent } from "@/lib/analytics";
 import {
   getFollowingDate,
   getHotelToday,
@@ -33,12 +34,12 @@ function GuestCounter({
   onChange,
 }: GuestCounterProps) {
   return (
-    <div className="flex min-h-14 items-center justify-between gap-4 px-4 lg:min-h-0 lg:px-7">
-      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#332d29]">
+    <div className="flex min-h-14 min-w-0 items-center justify-between gap-2 px-2 sm:gap-4 sm:px-4 lg:min-h-0 lg:px-7">
+      <span className="min-w-0 text-[11px] font-medium uppercase tracking-[0.12em] text-[#332d29]">
         {label}
       </span>
 
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         <button
           type="button"
           aria-label={decreaseLabel}
@@ -112,6 +113,20 @@ function ReservationWidgetForm({
       <form
         action="/api/reservation"
         method="get"
+        onSubmit={() => {
+          pushAnalyticsEvent({
+            event: "booking_click",
+            adults,
+            booking_engine: "reservation_router",
+            check_in: checkIn,
+            check_out: checkOut,
+            children: childAges.length,
+            destination_url: "/api/reservation",
+            locale,
+            page_path: window.location.pathname,
+            placement: "reservation_widget",
+          });
+        }}
         className="mx-auto grid w-full max-w-[1280px] grid-cols-2 px-4 py-4 md:px-8 lg:grid-cols-[1.2fr_1.2fr_0.8fr_0.8fr_1.15fr] lg:px-0 lg:py-5"
       >
         <input type="hidden" name="locale" value={locale} />
